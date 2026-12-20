@@ -149,8 +149,6 @@ dtm_da_nuvola <- function(percorso, nome,
                           margine_blocco = 10,
                           cartella_dtm) {
 
-  #to know how long it takes
-  inizio <- Sys.time()
   message("DTM di ", nome)
 
   #step 1: lowest points every 50 cm, reading the cloud only once
@@ -193,24 +191,19 @@ dtm_da_nuvola <- function(percorso, nome,
       risoluzione_cm = r * 100,
       n_punti        = n_punti,
       n_punti_bassi  = n_bassi,
-      crs            = sf::st_crs(ctg)$Name,
-      epsg           = sf::st_crs(ctg)$epsg,
       #TRUE if the file declares also the vertical reference (question V5)
       crs_con_quota  = grepl("VERTCRS|VERT_CS", sf::st_crs(ctg)$wkt),
       pixel_validi   = length(v),
       dtm_min        = min(v),
       dtm_mediana    = median(v),
-      dtm_max        = max(v),
-      versione_lidR  = as.character(packageVersion("lidR"))
+      dtm_max        = max(v)
     )
     #free the memory before the next resolution
     rm(dtm, v); invisible(gc())
   }
 
   #one table, one row per resolution
-  controlli <- do.call(rbind, controlli)
-  controlli$minuti <- round(as.numeric(difftime(Sys.time(), inizio, units = "mins")), 1)
-  controlli
+  do.call(rbind, controlli)
 }
 
 #add the rows of a plot or of a flight to the table of checks; chiave = the column that says whose rows they are ("plot" for the DTM, "volo" for the CHM)
