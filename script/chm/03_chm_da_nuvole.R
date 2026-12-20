@@ -13,9 +13,9 @@ cartella_dsm    <- file.path(cartella_tesi, "dati/drone/dsm")
 cartella_chm    <- file.path(cartella_tesi, "risultati/chm")
 file_controlli  <- file.path(cartella_chm, "controlli_chm.csv")
 
-#resolutions as Torresani et al. 2024 (p. 4), max memory per chunk (see script 01), meters of margin around the chunks, FALSE = skip the flights already done
+#resolutions as Torresani et al. 2024 (p. 4), side of the chunks in meters (see script 01), meters of margin around the chunks, FALSE = skip the flights already done
 risoluzioni    <- c(0.10, 0.25, 0.50)
-memoria_gb     <- 4
+lato_blocco    <- 100
 margine_blocco <- 10
 sovrascrivi    <- FALSE
 
@@ -56,7 +56,7 @@ for (i in seq_len(nrow(voli))) {
     next
   }
   controlli <- chm_da_nuvola(voli$percorso[i], volo, file_dtm,
-                             risoluzioni = risoluzioni, memoria_gb = memoria_gb,
+                             risoluzioni = risoluzioni, lato_blocco = lato_blocco,
                              margine_blocco = margine_blocco,
                              cartella_dsm = cartella_dsm, cartella_chm = cartella_chm)
   salva_controlli(controlli, file_controlli)
