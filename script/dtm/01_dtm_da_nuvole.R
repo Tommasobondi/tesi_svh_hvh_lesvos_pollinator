@@ -79,8 +79,7 @@ if (length(senza_dtm) > 0)
 for (p in names(volo_dtm)) {
 
   #the files that this plot should produce
-  dtm_attesi <- file.path(cartella_dtm,
-                          paste0(p, "_dtm_", etichetta_cm(risoluzioni), ".tif"))
+  dtm_attesi <- file_dtm(cartella_dtm, p, risoluzioni)
   #already done: go to the next plot
   if (!sovrascrivi && all(file.exists(dtm_attesi))) {
     message("Plot ", p, ": DTM già fatto, lo salto")
