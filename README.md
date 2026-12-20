@@ -1,8 +1,6 @@
 # Vegetation heterogeneity from drone and satellite (HVH, SVH) and pollinators on Lesvos
 
-script tested on sintethic data made by claude
-
-## 1. Research question
+# 1. Research question
 
 - Does vegetation heterogeneity measured by drone, in height (Height Variation Hypothesis, HVH; [Torresani et al. 2020](https://doi.org/10.1016/j.ecolind.2020.106520)) and in colour (Spectral Variation Hypothesis, SVH; [Rocchini et al. 2004](https://doi.org/10.1016/j.actao.2004.03.008)), explain pollinator abundance (and, if the data allow, richness)?
 - Second level, depending on time: at which resolution is the relationship lost when moving from drone to satellite (Sentinel-2)?
