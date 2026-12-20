@@ -12,41 +12,39 @@ HVH and SVH are two measures of the same heterogeneity, not competing hypotheses
 - 5 plots of 600 x 600 m ([Papadopoulou et al. 2026](https://doi.org/10.5194/ica-abs-12-109-2026)), ANTENNA 2025 project.
 - 4 sampling rounds per plot; in each round, on the same day: drone flight, transect walk across the plot, pan trap collection.
 - Unit of analysis: plot x round, n = 20 (4 repeated observations on each of 5 plots).
-- Main analysis: transects at plot level. Secondary, exploratory analysis: pan traps, starting from a table of counts and zeros by round, plot and trap. The two methods may catch different bees: this is a difference to describe.
-- Design approved by D. Rocchini on 14 December 2026. With 5 plots all results are exploratory.
+- Main analysis: tall insect at plot level. Secondary, exploratory analysis: pan traps, starting from a table of counts and zeros by round, plot and trap. The two methods may catch different bees: this is a difference to describe. Effort are not clear yet.
 
 ## 3. Data
 
 ### 3.1 Pollinators
 
-- Transects (main): 248 individuals, bees only, identified to genus and, where possible, to species (identifications not final).
-- Pan traps (secondary): 9 traps per plot (3 coloured bowls = 1 trap), 99 individuals.
-- Survey effort still to be obtained from ANTENNA: transect length, duration, start time, weather; exposure time of the pan traps.
+- Transects (main):  more tha 200 individuals identified to genus and, where possible, to species (identifications not final).
+- Pan traps (secondary): 9 traps per plot (3 coloured bowls = 1 trap), around 100 individuals.
+- Survey effort still to be obtained completly, but immage is clear
 
 ### 3.2 Drone
 
-- RGB flights at 100 m over the whole plot (about 3 cm), calibrated for light; point clouds and DSM produced by the lab.
-- There is no DTM: it is derived from the point clouds (see 4.1).
-- Flights at 25 m over the pan traps (about 0.7 cm): only for the secondary analysis.
-- Still to obtain: point density, errors and vertical reference of the clouds (the test flight is RTK with ellipsoidal heights); a soil/rock/vegetation mask.
+- RGB flights at 100 m over the whole plot (about 3 cm), calibrated for light; point clouds and DSM produced by the lab, noo DTM: have to be derived derived from the point clouds (see 4.1).
+- Flights at 25 m over the pan traps (about 0.7 cm) are present as well, eventually only for the secondary analysis.
+-
 
 ### 3.3 Satellite (second level)   IFFF......
 
 - Sentinel-2 L2A (10 m), scene closest to each round.
-- Meta 1 m canopy height map ([Tolan et al. 2024](https://doi.org/10.1016/j.rse.2023.113888)), updated with dNBR.
+- Meta 1 m canopy height map updated with dNBR in engine, very intresting, but set to fail
 
 ## 4. Processing of drone data
 
 ### 4.1 Canopy height model (scripts 01 to 04)
 
-Method of [Torresani et al. 2024](https://doi.org/10.1038/s41598-023-50308-9) (pp. 4-6), with lidR in R.
+Method of Torresani et al. 2024 https://doi.org/10.1038/s41598-023-50308-9 in r.
 
-1. **DTM**, one per plot: lowest points every 50 cm, then `rasterize_canopy` with the `dsmtin` algorithm, at 10, 25 and 50 cm (script 01). It is made once, from the flight whose orthomosaic shows the most bare soil (how to measure this is still open; for now the flight is chosen by eye), and used for all four rounds, so that the differences in the CHM between rounds come from the vegetation and not from the DTM.
+1. **DTM**, one per plot: lowest points every 50 cm, then `rasterize_canopy` with the `dsmtin` algorithm, at 10, 25 and 50 cm (script 01). It is made once, from the flight whose orthomosaic shows the most bare soil (how to measure this is still open; for now no flight anyway, from sentinel data is possible to have an idea, and used for all four rounds, so that the differences in the CHM between rounds come from the vegetation and not from the DTM.
 2. **Check of the DTM** against a LiDAR DTM, if one is available: random points (10 per area), linear regression drone ~ LiDAR, R2 and p-value, at 50 cm (script 02). In addition: mean difference and RMSE in meters.
 3. **DSM and CHM**: DSM with `dsmtin` from all the points, CHM = DSM of each flight - DTM of its plot, at 10, 25 and 50 cm; one resolution will be chosen as the main one (script 03). Negative CHM values are counted, not set to zero.
 4. **Check of the CHM** against a LiDAR CHM on vegetation patches visible in both models: one random point per patch, same regression (script 04).
 
-The LiDAR is only a check: it does not enter in the DTM. DSM and DTM must have the same vertical reference. The lowest-point filter can follow the canopy of shrubs wider than the 50 cm cell (seen in the synthetic tests); how the DTM represents large rocks has to be checked before heights are interpreted.
+The LiDAR is only a check: it does not enter in the DTM. DSM and DTM must have the same vertical reference. The lowest-point filter can follow the canopy of shrubs wider than the 50 cm cell (seen in the synthetic tests); how the DTM represents large rocks has to be checked before heights are interpreted because even in test this bring a problem
 
 ### 4.2 Green index
 
@@ -56,14 +54,14 @@ A green index computed from the RGB orthomosaic of each round (index to be chose
 
 Calculated on the whole plot mosaic, including bare ground, rocks and fallen trunks (nesting resources).
 
-- **Main metric:** Rao's Q ([Rao 1982](https://doi.org/10.1016/0040-5809(82)90004-1); [Rocchini et al. 2017](https://doi.org/10.1016/j.ecolind.2016.07.039); properties in [Rocchini et al. 2024](https://doi.org/10.1007/s12080-024-00587-3)), computed as in the papers:
+- **Main metric:** Rao's Q Rocchini et al. 2017](https://doi.org/10.1016/j.ecolind.2016.07.039) properties in [Rocchini et al. 2024](https://doi.org/10.1007/s12080-024-00587-3)):
   - on CHM heights, with absolute distance |hi - hj|;
-  - on the green index.
+  - on a green index and multiband to test.
 - **Comparison metrics**, as in Torresani et al. 2024:
   - coefficient of variation, on heights and on the green index;
-  - Simpson and Berger-Parker, on classes fixed for all plots and rounds, with two class widths;
+  - Simpson and Berger-Parker, on classes fixed for all plots and rounds, with two class widths (widths?)
   - multivariate Rao's Q on the three RGB bands.
-- When the soil/rock/vegetation mask is available: whole mosaic compared with vegetation only, first on one or two rounds.
+- IF and when hen the soil/rock/vegetation mask is available: whole mosaic compared with vegetation only, first on one or two rounds. But, most probaly something similar need to be build before, see 
 
 ## 5. Analysis
 
@@ -81,21 +79,21 @@ Calculated on the whole plot mosaic, including bare ground, rocks and fallen tru
 
 ### 5.2 Checks before any model
 
-1. Is the transect effort comparable across plots and rounds? If not, effort enters as an offset or the counts are standardised.
+1. Is the transect effort comparable across plots and rounds?
 2. Pan traps: table of counts and zeros by round, plot and trap, to see how much information there is.
 3. Richness only if counts and the consistency of identifications allow it.
 
 ### 5.3 Exploratory plot
 
-For each plot, the four observations in date order (heterogeneity and transect counts): to see whether the association comes from differences among plots, from changes within a plot over time, or from a seasonal pattern shared by all plots.
+For each plot, the four observations in date order (heterogeneity and counts(transects?)): to see whether the association comes from differences among plots, from changes within a plot over time, or from a seasonal pattern shared by all plots.
 
 ### 5.4 Test, only if there is enough variation
 
-- Response: transect counts (Poisson or negative binomial), effort as offset if needed.
-- Predictors: one heterogeneity metric at a time, with plot and sampling round as fixed effects.
-- P-values by permutation test (Freedman and Lane 1983; Anderson 2001). **Proposed, not yet approved by D. Rocchini.** With one index there are 9 parameters (10 with the negative binomial) on 20 rows; the effect between plots stays descriptive.
+- Response: transect counts (Will be Poisson or negative binomial),
+- Predictors: one heterogeneity metric at a time, with plot and sampling round as fixed effects. (20-4-5=11 gnicca cmq)
+- With one index there are 9 parameters (10 with the negative binomial) on 20 rows; the effect between plots stays descriptive.
 - Metrics are compared descriptively, not to select a winner.
-- If richness is possible: the two-model scheme of Lazaro et al. 2016]
+- If richness is possible: the two-model scheme of Lazaro et al. 2016
 
 ### 5.5 Second level: Sentinel-2
 
@@ -104,16 +102,15 @@ The same plot-level table is the basis for a later comparison with Sentinel-2 an
 ## 6. Open points
 
 - Main CHM resolution (10, 25 or 50 cm).
-- Whole plot or a strip around the transect walk (there are no GPS tracks yet).
 - Choice of the green index.
-- DTM under shrubs and next to large rocks.
-- Permutation test (proposed); one joint Rao's Q on heights and green index (proposed).
+- DTM under shrubs and next to large rocks apparently, a mediterranean method is needed.
+- one joint Rao's Q on heights and green index would be cool.
 
 ## Where the code is
 
 All the scripts are in [`script/`](script/). They are numbered in the order, the tests on synthetic data written by Claude,
 Script 
-| [`dtm/01_funzioni_dtm.R`](script/dtm/01_funzioni_dtm.R) | Functions for the DTM: list of flights, plot of a flight, returns of the cloud, opening in chunks with the spatial index, chunk size from the memory, lowest points, DTM of a chunk, saving, table of checks | | |
+| [`dtm/01_funzioni_dtm.R`](script/dtm/01_funzioni_dtm.R) | Functions for the DTM: list of flights, plot of a flight, returns of the cloud, opening in chunks with the spatial index, (not working in 16 gb pc, claude made chunk size from the memory, pazzesco) lowest points, DTM of a chunk, saving, table of checks | | |
 | [`dtm/01_dtm_da_nuvole.R`](script/dtm/01_dtm_da_nuvole.R) | DTM of every plot at 10, 25 and 50 cm, from the flight written in `volo_dtm` (lowest points every 50 cm, then `dsmtin`) | point clouds in `dati/drone/nuvole` | `dati/drone/dtm`: lowest points, DTM, `controlli_dtm.csv` |
 | [`claude_check/01_prova_simulata.R`](script/claude_check/01_prova_simulata.R) | Test of script 01 on a synthetic cloud with known terrain: chunks against one block, DTM against the true terrain | none (synthetic) | temporary folder |
 | [`dtm/02_funzioni_controllo.R`](script/dtm/02_funzioni_controllo.R) | Functions for the checks: values under points, random points, regression with R2, p-value, mean difference and RMSE, plot with the 1:1 line | | |
@@ -125,5 +122,5 @@ Script
 
 Notes:
 
-- The scripts and the synthetic scenes (a wavy terrain with dome-shaped shrubs, 150 points per m2) were written with Claude (Opus 5.5). They test the code, not how it will go on Lesvos. On the synthetic scene the DTM in chunks gives the same lowest points as the whole cloud, the DTM on bare ground is about 2.5 cm below the true terrain, and under shrubs 2 m wide and 1 m high it rises on average by 0.37 m (tests of 18 December 2026).
+- the script for the the synthetic scenes (a wavy terrain with dome-shaped shrubs, 150 points per m2) and the test were entirely run and done by Claude (Opus 5.5). They test the code, not how it will go on Lesvos. On the synthetic scene the DTM in chunks gives the same lowest points as the whole cloud, the DTM on bare ground is about 2.5 cm below the true terrain, and under shrubs 2 m wide and 1 m high it rises on average by 0.37 m (problem).
 - Method: Torresani M., Rocchini D., Ceola G. et al. (2024). Grassland vertical height heterogeneity predicts flower and bee diversity: an UAV photogrammetric approach
