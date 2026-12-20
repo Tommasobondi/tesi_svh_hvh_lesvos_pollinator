@@ -58,9 +58,8 @@ figura <- ggplot() +
                     guide = "none") +
   facet_grid(turno ~ plot) +          # righe = turni, colonne = plot
   coord_equal(xlim = c(0, 10), ylim = c(0, 10), expand = FALSE) +  # quadrati
-  labs(title = "ANTENNA 2025: bees per plot and sampling round",
-       subtitle = "Circles: the 9 pan traps (bees per trap, grey = empty). Bar: transect (T = bees counted).",
-       caption = "Trap and transect positions are schematic, not the real layout.") +
+  labs(title = "plot and sampling round",
+       subtitle = "Circles: the 9 pan traps and transect", +
   theme_void() +
   theme(strip.text = element_text(face = "bold", size = 10,
                                   margin = margin(3, 3, 3, 3)),
