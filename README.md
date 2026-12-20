@@ -97,7 +97,7 @@ For each plot, the four observations in date order (heterogeneity and transect c
 - Predictors: one heterogeneity metric at a time, with plot and sampling round as fixed effects.
 - P-values by permutation test (Freedman and Lane 1983; Anderson 2001). **Proposed, not yet approved by D. Rocchini.** With one index there are 9 parameters (10 with the negative binomial) on 20 rows; the effect between plots stays descriptive.
 - Metrics are compared descriptively, not to select a winner.
-- If richness is possible: the two-model scheme of [Lazaro et al. 2016](https://doi.org/10.1111/een.12310) (abundance, then richness with log abundance as covariate).
+- If richness is possible: the two-model scheme of Lazaro et al. 2016]
 
 ### 5.5 Second level: Sentinel-2
 
@@ -113,10 +113,8 @@ The same plot-level table is the basis for a later comparison with Sentinel-2 an
 
 ## Where the code is
 
-All the scripts are in [`script/`](script/). They are numbered in the order of the workflow: 01 DTM, 02 check of the DTM, 03 DSM and CHM, 04 check of the CHM. They are split in three folders: `dtm/` (scripts 01 and 02), `chm/` (scripts 03 and 04; script 04 also loads `dtm/02_funzioni_controllo.R`) and `claude_check/`, the tests on synthetic data written by Claude, commented at length in Italian. The files `*_funzioni_*.R` only contain functions and are loaded with `source()` by the other scripts.
-
-| Script | What it does | Reads | Writes |
-| --- | --- | --- | --- |
+All the scripts are in [`script/`](script/). They are numbered in the order, the tests on synthetic data written by Claude,
+Script 
 | [`dtm/01_funzioni_dtm.R`](script/dtm/01_funzioni_dtm.R) | Functions for the DTM: list of flights, plot of a flight, returns of the cloud, opening in chunks with the spatial index, chunk size from the memory, lowest points, DTM of a chunk, saving, table of checks | | |
 | [`dtm/01_dtm_da_nuvole.R`](script/dtm/01_dtm_da_nuvole.R) | DTM of every plot at 10, 25 and 50 cm, from the flight written in `volo_dtm` (lowest points every 50 cm, then `dsmtin`) | point clouds in `dati/drone/nuvole` | `dati/drone/dtm`: lowest points, DTM, `controlli_dtm.csv` |
 | [`claude_check/01_prova_simulata.R`](script/claude_check/01_prova_simulata.R) | Test of script 01 on a synthetic cloud with known terrain: chunks against one block, DTM against the true terrain | none (synthetic) | temporary folder |
@@ -129,7 +127,5 @@ All the scripts are in [`script/`](script/). They are numbered in the order of t
 
 Notes:
 
-- The scripts expect the project folder `~/tesi` (`cartella_tesi <- path.expand("~/tesi")` at the top of each script): scripts in `~/tesi/script/` and its subfolders, data in `~/tesi/dati/`. To run them elsewhere, change that line. The drone data are not in this repository (ANTENNA data, not published).
-- R 4.6, packages `lidR` 4.3.4, `terra`, `sf`, `rlas`. The names of functions, variables and messages are in Italian; the comments are in English.
 - The scripts and the synthetic scenes (a wavy terrain with dome-shaped shrubs, 150 points per m2) were written with Claude (Opus 5.5). They test the code, not how it will go on Lesvos. On the synthetic scene the DTM in chunks gives the same lowest points as the whole cloud, the DTM on bare ground is about 2.5 cm below the true terrain, and under shrubs 2 m wide and 1 m high it rises on average by 0.37 m (tests of 18 December 2026).
-- Method: Torresani M., Rocchini D., Ceola G. et al. (2024). Grassland vertical height heterogeneity predicts flower and bee diversity: an UAV photogrammetric approach. *Scientific Reports* 14: 809. https://doi.org/10.1038/s41598-023-50308-9
+- Method: Torresani M., Rocchini D., Ceola G. et al. (2024). Grassland vertical height heterogeneity predicts flower and bee diversity: an UAV photogrammetric approach
