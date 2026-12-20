@@ -105,7 +105,7 @@ for (p in names(volo_dtm)) {
   salva_controlli(controlli, file_controlli, chiave = "plot")
   #show the main columns, to see at once if something is strange
   print(controlli[, c("plot", "volo_dtm", "risoluzione_cm", "n_punti", "n_punti_bassi",
-                      "crs_con_quota", "dtm_min", "dtm_max", "minuti")])
+                      "crs_con_quota", "dtm_min", "dtm_max")])
 }
 
 message("Fatto. Controlli in ", file_controlli)
