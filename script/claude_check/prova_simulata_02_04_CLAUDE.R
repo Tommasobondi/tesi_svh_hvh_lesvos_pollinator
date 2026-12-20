@@ -54,9 +54,9 @@ voli <- elenca_voli(file.path(cartella_prova, "nuvole"))
 c01 <- dtm_da_nuvola(voli$percorso, plot_del_volo(voli$volo), lato_blocco = 50,
                      cartella_dtm = file.path(cartella_prova, "dtm"))
 # Un DTM per plot: il volo "simulato_t1" fa il DTM del plot "simulato".
-file_dtm <- function(r) file.path(cartella_prova, "dtm", paste0("simulato_dtm_", etichetta_cm(r), ".tif"))
-stopifnot(all(file.exists(file_dtm(c(0.1, 0.25, 0.5)))))   # i tre DTM hanno il nome del plot
-c03 <- chm_da_nuvola(voli$percorso, voli$volo, file_dtm, lato_blocco = 50,
+cartella_dtm_prova <- file.path(cartella_prova, "dtm")
+stopifnot(all(file.exists(file_dtm(cartella_dtm_prova, "simulato", c(0.1, 0.25, 0.5)))))   # i tre DTM hanno il nome del plot
+c03 <- chm_da_nuvola(voli$percorso, voli$volo, cartella_dtm_prova, lato_blocco = 50,
                      cartella_dsm = file.path(cartella_prova, "dsm"),
                      cartella_chm = file.path(cartella_prova, "chm"))
 print(c03[, c("risoluzione_cm", "dtm_usato", "densita_punti_m2", "perc_pixel_vuoti",
@@ -82,7 +82,7 @@ writeVector(poligoni, file.path(cartella_prova, "lidar", "simulato_arbusti.gpkg"
 # 4. Script 02 e 04: i controlli
 # ---------------------------------------------------------------------
 r02 <- controllo_dtm(file.path(cartella_prova, "lidar", "simulato_dtm_lidar.tif"),
-                     c(simulato = file_dtm(0.5)), n_punti = 10)
+                     c(simulato = file_dtm(cartella_dtm_prova, "simulato", 0.5)), n_punti = 10)
 cat("\nControllo DTM (10 punti a caso, come Torresani):\n"); print(r02$statistiche)
 
 r04 <- controllo_chm(file.path(cartella_prova, "lidar", "simulato_dsm_lidar.tif"),
