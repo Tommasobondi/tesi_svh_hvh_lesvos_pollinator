@@ -22,15 +22,7 @@ sovrascrivi    <- FALSE
 dir.create(file.path(cartella_tesi, "risultati/tmp_terra"), showWarnings = FALSE, recursive = TRUE)
 terraOptions(tempdir = file.path(cartella_tesi, "risultati/tmp_terra"))
 
-#2. which DTM for every flight: the one of its plot
-#it returns a function: given the resolution, it gives the file of the DTM of the plot
-dtm_del_volo <- function(volo) {
-  #"plotA_t3" -> "plotA"
-  plot <- plot_del_volo(volo)
-  function(r) file.path(cartella_dtm, paste0(plot, "_dtm_", etichetta_cm(r), ".tif"))
-}
-
-#3. loop on the flights
+#2. loop on the flights
 for (d in c(cartella_dsm, cartella_chm)) dir.create(d, showWarnings = FALSE, recursive = TRUE)
 
 voli <- elenca_voli(cartella_nuvole)
@@ -41,11 +33,12 @@ if (nrow(voli) == 0)
 
 for (i in seq_len(nrow(voli))) {
   volo <- voli$volo[i]
-  file_dtm <- dtm_del_volo(volo)
+  #the DTM of the plot of the flight ("plotA_t3" -> "plotA"), at the three resolutions
+  dtm_attesi <- file_dtm(cartella_dtm, plot_del_volo(volo), risoluzioni)
   #if the DTM of the plot is missing: warning and next flight (script 01 first)
-  mancano <- !file.exists(file_dtm(risoluzioni))
+  mancano <- !file.exists(dtm_attesi)
   if (any(mancano)) {
-    warning("Volo ", volo, ": manca il DTM del suo plot (", paste(basename(file_dtm(risoluzioni))[mancano], collapse = ", "),
+    warning("Volo ", volo, ": manca il DTM del suo plot (", paste(basename(dtm_attesi)[mancano], collapse = ", "),
             "). Prima lo script 01, con il plot in volo_dtm.")
     next
   }
@@ -55,7 +48,7 @@ for (i in seq_len(nrow(voli))) {
     message("Volo ", volo, ": CHM già fatti, lo salto")
     next
   }
-  controlli <- chm_da_nuvola(voli$percorso[i], volo, file_dtm,
+  controlli <- chm_da_nuvola(voli$percorso[i], volo, cartella_dtm,
                              risoluzioni = risoluzioni, lato_blocco = lato_blocco,
                              margine_blocco = margine_blocco,
                              cartella_dsm = cartella_dsm, cartella_chm = cartella_chm)
