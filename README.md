@@ -118,7 +118,7 @@ Script
 | [`chm/03_funzioni_chm.R`](script/chm/03_funzioni_chm.R) | Functions for the DSM and the CHM (DSM = `dsmtin` on all the points, CHM = DSM - DTM, points per pixel as a check) | | |
 | [`chm/03_chm_da_nuvole.R`](script/chm/03_chm_da_nuvole.R) | DSM and CHM of every flight at 10, 25 and 50 cm; every flight subtracts the DTM of its plot | point clouds, DTM from script 01 | `dati/drone/dsm`, `risultati/chm`: DSM, CHM, density, `controlli_chm.csv` |
 | [`chm/04_controllo_chm_lidar.R`](script/chm/04_controllo_chm_lidar.R) | Check of the drone CHM against the LiDAR CHM on shrub polygons | LiDAR DSM and DTM, shrub polygons, drone CHM at 50 cm | `dati/drone/controlli`: points, statistics, figure |
-| [`claude_check/prova_simulata_02_04_CLAUDE.R`](script/claude_check/prova_simulata_02_04_CLAUDE.R) | The four steps in a row on a synthetic scene, with a fake LiDAR that knows the true terrain and surface | none (synthetic) | temporary folder |
+| [`claude_check/prova_simulata_02_04_CLAUDE.R`](script/claude_check/prova_simulata_02_04_CLAUDE.R) | The four steps in a row on a synthetic scene, with a fake LiDAR that knows the true terrain and surface | none (synthetic) | temporary folder ||
 
 Notes:
 
