@@ -97,7 +97,7 @@ esegui <- function(sottocartella, lato_blocco) {
 }
 controlli_blocchi <- esegui("blocchi", 50)     # 3 x 3 blocchi da 50 m
 controlli_unico   <- esegui("unico", 1000)     # un blocco solo che contiene tutto
-print(controlli_blocchi[, c("risoluzione_cm", "n_punti", "n_punti_bassi", "ritorni",
+print(controlli_blocchi[, c("risoluzione_cm", "n_punti", "n_punti_bassi",
                             "epsg", "pixel_validi", "dtm_min", "dtm_max", "minuti")])
 
 
