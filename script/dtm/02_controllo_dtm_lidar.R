@@ -36,7 +36,7 @@ file_lidar <- file.path(cartella_lidar, paste0(plot_lidar, "_dtm_lidar.tif"))
 if (!file.exists(file_lidar)) stop("Manca il DTM del LiDAR: ", file_lidar)
 
 #the drone DTM of that plot, at the resolution of the check
-file_drone <- file.path(cartella_dtm, paste0(plot_lidar, "_dtm_", etichetta_cm(risoluzione), ".tif"))
+file_drone <- file_dtm(cartella_dtm, plot_lidar, risoluzione)
 if (!file.exists(file_drone)) stop("Manca il DTM del drone del plot ", plot_lidar, ": ", file_drone)
 #the name shows in the tables and in the figure
 names(file_drone) <- plot_lidar
