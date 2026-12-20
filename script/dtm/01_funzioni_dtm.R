@@ -112,18 +112,6 @@ apri_nuvola <- function(percorso, margine) {
   ctg
 }
 
-#how big every chunk must be, so the memory does not finish
-#measured on this PC with lidR 4.3.4 (18 December 2026, tests from 6 to 24 million points, triangulation included):
-#a chunk uses about 65 bytes per point plus 410 bytes per pixel (margin included)
-#the side is the biggest that fits in memoria_gb, rounded down to multiples of 10 m, between 20 and 600 m
-lato_blocchi <- function(densita, risoluzione, margine, memoria_gb) {
-  #memory per m2 of chunk
-  byte_per_m2 <- 65 * densita + 410 / risoluzione^2
-  lato_con_margine <- sqrt(memoria_gb * 1e9 / byte_per_m2)
-  lato <- floor((lato_con_margine - 2 * margine) / 10) * 10
-  min(max(lato, 20), 600)
-}
-
 #functions applied to every chunk by catalog_map -> https://r-lidar.github.io/lidR/reference/catalog_map.html
 #catalog_map reads a chunk with its margin, applies the function, cuts the margin from the result and at the end merges the pieces
 punti_bassi_blocco <- function(las, passo) {
@@ -156,15 +144,14 @@ salva_tif <- function(r, file) {
 
 #from one flight to the DTM at three resolutions
 #percorso = a .las/.laz file or a folder of tiles (the flight chosen for the plot), nome = name used in the files (the plot, one DTM per plot), risoluzioni = pixel side in meters (Torresani: 0.10, 0.25, 0.50),
-#passo_suolo = side of the cell of the lowest point (Torresani: 0.5 m), memoria_gb = max memory per chunk, margine_blocco = margin around the chunks of the DTM (m),
-#lato_blocco = if given, use this chunk side instead of computing it, cartella_dtm = where to save lowest points and DTM
+#passo_suolo = side of the cell of the lowest point (Torresani: 0.5 m), lato_blocco = side of the chunks in meters, margine_blocco = margin around the chunks of the DTM (m),
+#cartella_dtm = where to save lowest points and DTM
 #it returns a table of checks, one row per resolution
 dtm_da_nuvola <- function(percorso, nome,
                           risoluzioni = c(0.10, 0.25, 0.50),
                           passo_suolo = 0.5,
-                          memoria_gb = 4,
+                          lato_blocco = 100,
                           margine_blocco = 10,
-                          lato_blocco = NULL,
                           cartella_dtm) {
 
   #to know how long it takes
@@ -176,13 +163,10 @@ dtm_da_nuvola <- function(percorso, nome,
   #"tutti 1" or "tutti 0, messi a 1"
   ritorni <- controlla_ritorni(ctg)
   n_punti <- npoints(ctg)
-  #points per m2 on the rectangle that contains the files, used for the chunk side
-  densita <- n_punti / as.numeric(sf::st_area(ctg))
-  lato <- if (is.null(lato_blocco)) lato_blocchi(densita, passo_suolo, 1, memoria_gb) else lato_blocco
   #suppressMessages hides the lidR tip "chunk size smaller than 250 is likely to be irrelevant": here small chunks are needed for the memory
-  suppressMessages(opt_chunk_size(ctg) <- lato)
+  suppressMessages(opt_chunk_size(ctg) <- lato_blocco)
   message("  ", format(n_punti, big.mark = " "), " punti, ritorni: ", ritorni,
-          "; punti bassi a blocchi di ", lato, " m")
+          "; punti bassi a blocchi di ", lato_blocco, " m")
 
   #lowest points of the whole flight, merged from the chunks
   punti_bassi <- senza_avviso_ritorni(
@@ -197,14 +181,11 @@ dtm_da_nuvola <- function(percorso, nome,
   #step 2: DTM at every resolution, from the lowest points only
   #margin of 10 m, so the triangles near the border of the chunk are the same as with all the points together
   ctg_bassi <- apri_nuvola(file_bassi, margine = margine_blocco)
-  densita_bassi <- n_bassi / as.numeric(sf::st_area(ctg_bassi))
+  suppressMessages(opt_chunk_size(ctg_bassi) <- lato_blocco)
   controlli <- list()
 
   for (r in risoluzioni) {
-    lato_r <- if (is.null(lato_blocco))
-      lato_blocchi(densita_bassi, r, margine_blocco, memoria_gb) else lato_blocco
-    suppressMessages(opt_chunk_size(ctg_bassi) <- lato_r)
-    message("  DTM a ", etichetta_cm(r), ", blocchi di ", lato_r, " m")
+    message("  DTM a ", etichetta_cm(r), ", blocchi di ", lato_blocco, " m")
 
     #dtm_blocco on every chunk, then merge
     dtm <- senza_avviso_ritorni(catalog_map(ctg_bassi, dtm_blocco, risoluzione = r))
