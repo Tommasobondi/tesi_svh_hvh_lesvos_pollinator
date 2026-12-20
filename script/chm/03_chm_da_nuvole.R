@@ -53,8 +53,8 @@ for (i in seq_len(nrow(voli))) {
                              margine_blocco = margine_blocco,
                              cartella_dsm = cartella_dsm, cartella_chm = cartella_chm)
   salva_controlli(controlli, file_controlli)
-  print(controlli[, c("volo", "risoluzione_cm", "dtm_usato", "perc_pixel_vuoti",
-                      "perc_negativi", "chm_mediana", "chm_p99", "minuti")])
+  print(controlli[, c("volo", "risoluzione_cm", "dtm_usato", "perc_negativi",
+                      "chm_min", "chm_mediana", "chm_max")])
 }
 
 message("Fatto. Controlli in ", file_controlli)
