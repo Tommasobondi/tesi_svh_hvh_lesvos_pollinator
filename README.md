@@ -111,14 +111,14 @@ The same plot-level table is the basis for a later comparison with Sentinel-2 an
 All the scripts are in [`script/`](script/). They are numbered in the order, the tests on synthetic data written by Claude,
 Script 
 | [`dtm/01_funzioni_dtm.R`](script/dtm/01_funzioni_dtm.R) | Functions for the DTM: list of flights, plot of a flight, returns of the cloud, opening in chunks with the spatial index, (not working in 16 gb pc, claude made chunk size from the memory, pazzesco) lowest points, DTM of a chunk, saving, table of checks | | |
-| [`dtm/01_dtm_da_nuvole.R`](script/dtm/01_dtm_da_nuvole.R) | DTM of every plot at 10, 25 and 50 cm, from the flight written in `volo_dtm` (lowest points every 50 cm, then `dsmtin`) | point clouds in `dati/drone/nuvole` | `dati/drone/dtm`: lowest points, DTM, `controlli_dtm.csv` |
-| [`claude_check/01_prova_simulata.R`](script/claude_check/01_prova_simulata.R) | Test of script 01 on a synthetic cloud with known terrain: chunks against one block, DTM against the true terrain | none (synthetic) | temporary folder |
-| [`dtm/02_funzioni_controllo.R`](script/dtm/02_funzioni_controllo.R) | Functions for the checks: values under points, random points, regression with R2, p-value, mean difference and RMSE, plot with the 1:1 line | | |
-| [`dtm/02_controllo_dtm_lidar.R`](script/dtm/02_controllo_dtm_lidar.R) | Check of the drone DTM against the LiDAR DTM of a plot | LiDAR DTM in `dati/drone/lidar`, drone DTM at 50 cm | `dati/drone/controlli`: points, statistics, figure |
-| [`chm/03_funzioni_chm.R`](script/chm/03_funzioni_chm.R) | Functions for the DSM and the CHM (DSM = `dsmtin` on all the points, CHM = DSM - DTM, points per pixel as a check) | | |
-| [`chm/03_chm_da_nuvole.R`](script/chm/03_chm_da_nuvole.R) | DSM and CHM of every flight at 10, 25 and 50 cm; every flight subtracts the DTM of its plot | point clouds, DTM from script 01 | `dati/drone/dsm`, `risultati/chm`: DSM, CHM, density, `controlli_chm.csv` |
-| [`chm/04_controllo_chm_lidar.R`](script/chm/04_controllo_chm_lidar.R) | Check of the drone CHM against the LiDAR CHM on shrub polygons | LiDAR DSM and DTM, shrub polygons, drone CHM at 50 cm | `dati/drone/controlli`: points, statistics, figure |
-| [`claude_check/prova_simulata_02_04_CLAUDE.R`](script/claude_check/prova_simulata_02_04_CLAUDE.R) | The four steps in a row on a synthetic scene, with a fake LiDAR that knows the true terrain and surface | none (synthetic) | temporary folder ||
+| [`dtm/01_dtm_da_nuvole.R`](script/dtm/01_dtm_da_nuvole.R) | DTM of every plot at 10, 25 and 50 cm, from the flight written in `volo_dtm` (lowest points every 50 cm, then `dsmtin`)
+| [`claude_check/01_prova_simulata.R`](script/claude_check/01_prova_simulata.R) 
+| [`dtm/02_funzioni_controllo.R`](script/dtm/02_funzioni_controllo.R) 
+| [`dtm/02_controllo_dtm_lidar.R`](script/dtm/02_controllo_dtm_lidar.R)
+| [`chm/03_funzioni_chm.R`](script/chm/03_funzioni_chm.R) 
+| [`chm/03_chm_da_nuvole.R`](script/chm/03_chm_da_nuvole.R) 
+ [`chm/04_controllo_chm_lidar.R`](script/chm/04_controllo_chm_lidar.R) 
+[`claude_check/prova_simulata_02_04_CLAUDE.R`](script/claude_check/prova_simulata_02_04_CLAUDE.R) 
 
 Notes:
 
