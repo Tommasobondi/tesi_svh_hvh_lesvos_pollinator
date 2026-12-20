@@ -23,7 +23,7 @@ dsm_blocco <- function(las, risoluzione) {
 #it returns a table of checks, one row per resolution
 chm_da_nuvola <- function(percorso, volo, file_dtm,
                           risoluzioni = c(0.10, 0.25, 0.50),
-                          memoria_gb = 4, margine_blocco = 10, lato_blocco = NULL,
+                          lato_blocco = 100, margine_blocco = 10,
                           cartella_dsm, cartella_chm) {
 
   inizio <- Sys.time()
@@ -32,14 +32,12 @@ chm_da_nuvola <- function(percorso, volo, file_dtm,
   ctg <- apri_nuvola(percorso, margine = margine_blocco)
   ritorni <- controlla_ritorni(ctg)
   n_punti <- npoints(ctg)
-  densita_rett <- n_punti / as.numeric(sf::st_area(ctg))
+  #suppressMessages hides the lidR tip on small chunks
+  suppressMessages(opt_chunk_size(ctg) <- lato_blocco)
   controlli <- list()
 
   for (r in risoluzioni) {
-    lato <- if (is.null(lato_blocco))
-      lato_blocchi(densita_rett, r, margine_blocco, memoria_gb) else lato_blocco
-    suppressMessages(opt_chunk_size(ctg) <- lato)
-    message("  DSM a ", etichetta_cm(r), ", blocchi di ", lato, " m")
+    message("  DSM a ", etichetta_cm(r), ", blocchi di ", lato_blocco, " m")
 
     #DSM and density of the whole flight, merged from the chunks
     prodotti <- senza_avviso_ritorni(catalog_map(ctg, dsm_blocco, risoluzione = r))
