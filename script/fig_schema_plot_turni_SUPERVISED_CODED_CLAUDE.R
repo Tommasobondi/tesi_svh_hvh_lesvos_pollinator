@@ -59,7 +59,7 @@ figura <- ggplot() +
   facet_grid(turno ~ plot) +          # righe = turni, colonne = plot
   coord_equal(xlim = c(0, 10), ylim = c(0, 10), expand = FALSE) +  # quadrati
   labs(title = "plot and sampling round",
-       subtitle = "Circles: the 9 pan traps and transect", +
+       subtitle = "Circles: the 9 pan traps and transect") +
   theme_void() +
   theme(strip.text = element_text(face = "bold", size = 10,
                                   margin = margin(3, 3, 3, 3)),
