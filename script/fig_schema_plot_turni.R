@@ -22,7 +22,9 @@ library(ggplot2)   # fa i grafici:        https://ggplot2.tidyverse.org/
 cartella_tesi <- path.expand("~/tesi")
 file_api   <- file.path(cartella_tesi, "dati", "campo",
                         "ANTENNA_2025_api_pantrap_transetti.xlsx")
-file_figura <- file.path(cartella_tesi, "figure",
+# la figura contiene dati ANTENNA non pubblicati: va in dati/campo,
+# che è escluso da GitHub (resta sul PC e nel backup su Drive)
+file_figura <- file.path(cartella_tesi, "dati", "campo",
                          "schema_plot_turni_pantrap_transetti.png")
 
 plot_nomi <- c("Antissa", "Charamida", "Nifida", "Sigri", "Xyta")
