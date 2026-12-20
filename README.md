@@ -1,9 +1,6 @@
 # Vegetation heterogeneity from drone and satellite (HVH, SVH) and pollinators on Lesvos
 
-Master's thesis in Geography and Territorial Processes (University of Bologna).
-Code repository for the drone part of the analysis: DTM, CHM and their checks, with test scripts on synthetic data.
-
-Status (18 December 2026): the point clouds of the drone flights have not arrived yet, so the scripts have been tested only on synthetic data (see "Where the code is").
+script tested on sintethic data made by claude
 
 ## 1. Research question
 
@@ -35,7 +32,7 @@ HVH and SVH are two measures of the same heterogeneity, not competing hypotheses
 - Flights at 25 m over the pan traps (about 0.7 cm): only for the secondary analysis.
 - Still to obtain: point density, errors and vertical reference of the clouds (the test flight is RTK with ellipsoidal heights); a soil/rock/vegetation mask.
 
-### 3.3 Satellite (second level)
+### 3.3 Satellite (second level)   IFFF......
 
 - Sentinel-2 L2A (10 m), scene closest to each round.
 - Meta 1 m canopy height map ([Tolan et al. 2024](https://doi.org/10.1016/j.rse.2023.113888)), updated with dNBR.
