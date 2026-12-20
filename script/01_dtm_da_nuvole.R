@@ -1,6 +1,5 @@
 #01_dtm_da_nuvole.R: from the point clouds of the ANTENNA 2025 flights to the DTM at 10, 25 and 50 cm
-#method of Torresani et al. 2024 (p. 4) -> https://doi.org/10.1038/s41598-023-50308-9, the functions are in 01_funzioni_dtm.R
-#only the DTM, DSM and CHM come later (script 03); one DTM for every flight
+#method of Torresani et al. 2024 
 #needs the clouds (.las or .laz) in dati/drone/nuvole, one file per flight (or one subfolder per flight if it comes in tiles), the file name is the flight name
 #gives for every flight: _punti_bassi.laz (lowest points), _dtm_<r>cm.tif, and one table controlli_dtm.csv
 #1. parameters: everything that can change is here
