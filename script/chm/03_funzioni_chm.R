@@ -19,9 +19,9 @@ dsm_blocco <- function(las, risoluzione) {
 }
 
 #DSM from the cloud, then CHM = DSM - DTM
-#file_dtm = function: resolution -> file of the DTM to subtract (the DTM of the plot, from script 01); the other arguments are as in script 01
+#cartella_dtm = folder of the DTMs of script 01: the flight uses the DTM of its plot ("plotA_t3" -> "plotA"); the other arguments are as in script 01
 #it returns a table of checks, one row per resolution
-chm_da_nuvola <- function(percorso, volo, file_dtm,
+chm_da_nuvola <- function(percorso, volo, cartella_dtm,
                           risoluzioni = c(0.10, 0.25, 0.50),
                           lato_blocco = 100, margine_blocco = 10,
                           cartella_dsm, cartella_chm) {
@@ -42,7 +42,8 @@ chm_da_nuvola <- function(percorso, volo, file_dtm,
     prodotti <- senza_avviso_ritorni(catalog_map(ctg, dsm_blocco, risoluzione = r))
 
     #the DTM of script 01
-    dtm <- rast(file_dtm(r))
+    file_dtm_r <- file_dtm(cartella_dtm, plot_del_volo(volo), r)
+    dtm <- rast(file_dtm_r)
     #the part covered by both
     e <- intersect(ext(prodotti), ext(dtm))
     #the two grids start from (0,0) with the same step: cropping on the common part is enough to have the same pixels, no resampling
@@ -67,7 +68,7 @@ chm_da_nuvola <- function(percorso, volo, file_dtm,
     controlli[[length(controlli) + 1]] <- data.frame(
       volo             = volo,
       risoluzione_cm   = r * 100,
-      dtm_usato        = basename(file_dtm(r)),
+      dtm_usato        = basename(file_dtm_r),
       n_punti          = n_punti,
       densita_punti_m2 = round(mean(den[ok]), 1),
       #pixels without points: there the DSM comes only from the nearby triangles
