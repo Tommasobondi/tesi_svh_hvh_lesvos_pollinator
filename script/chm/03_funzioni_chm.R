@@ -26,7 +26,6 @@ chm_da_nuvola <- function(percorso, volo, cartella_dtm,
                           lato_blocco = 100, margine_blocco = 10,
                           cartella_dsm, cartella_chm) {
 
-  inizio <- Sys.time()
   message("Volo ", volo)
   #the margin is needed so the triangles near the border of the chunk are the same as with the whole cloud
   ctg <- apri_nuvola(percorso, margine = margine_blocco)
@@ -60,32 +59,24 @@ chm_da_nuvola <- function(percorso, volo, cartella_dtm,
     salva_tif(chm,                   file.path(cartella_chm, paste0(volo, "_chm_", etichetta_cm(r), ".tif")))
     salva_tif(prodotti[["densita"]], file.path(cartella_chm, paste0(volo, "_densita_", etichetta_cm(r), ".tif")))
 
-    v   <- values(chm, mat = FALSE)
-    den <- values(prodotti[["densita"]], mat = FALSE)
-    ok  <- !is.na(v)
-    #no value = no points
-    den <- ifelse(is.na(den), 0, den)
+    v  <- values(chm, mat = FALSE)
+    ok <- !is.na(v)
     controlli[[length(controlli) + 1]] <- data.frame(
       volo             = volo,
       risoluzione_cm   = r * 100,
       dtm_usato        = basename(file_dtm_r),
       n_punti          = n_punti,
-      densita_punti_m2 = round(mean(den[ok]), 1),
-      #pixels without points: there the DSM comes only from the nearby triangles
-      perc_pixel_vuoti = round(100 * mean(den[ok] == 0), 2),
       pixel_validi     = sum(ok),
       chm_min          = min(v[ok]),
       #we look at them, but we do not set them to zero (not in the paper)
       perc_negativi    = round(100 * mean(v[ok] < 0), 2),
       chm_mediana      = median(v[ok]),
-      chm_p99          = unname(quantile(v[ok], 0.99)),
-      chm_max          = max(v[ok]),
-      versione_lidR    = as.character(packageVersion("lidR"))
+      chm_max          = max(v[ok])
     )
-    rm(prodotti, dtm, chm, v, den, ok); invisible(gc())
+    #point density is not in the table anymore: see the map <flight>_densita_<r>cm.tif (0 = pixel without points, the DSM comes only from the nearby triangles)
+    rm(prodotti, dtm, chm, v, ok); invisible(gc())
   }
 
-  controlli <- do.call(rbind, controlli)
-  controlli$minuti <- round(as.numeric(difftime(Sys.time(), inizio, units = "mins")), 1)
-  controlli
+  #one table, one row per resolution
+  do.call(rbind, controlli)
 }
