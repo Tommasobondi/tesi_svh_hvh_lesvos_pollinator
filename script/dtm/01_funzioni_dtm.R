@@ -46,6 +46,12 @@ plot_del_volo <- function(volo) {
   sub("_t[0-9]+$", "", volo)
 }
 
+#name of the DTM file of a plot, in one place only: used by scripts 01 (writes it), 02 and 03 (read it)
+#e.g. file_dtm(cartella_dtm, "plotA", 0.5) -> ".../plotA_dtm_50cm.tif"
+file_dtm <- function(cartella_dtm, plot, risoluzione) {
+  file.path(cartella_dtm, paste0(plot, "_dtm_", etichetta_cm(risoluzione), ".tif"))
+}
+
 #dsmtin uses ONLY the points with ReturnNumber = 1 (first returns), see the function pitfree in lidR 4.3.4
 #a photogrammetric cloud has no returns: Metashape can write 1 (fine) or 0 (dsmtin would stop with "No first returns found")
 #all 0 -> we set all to 1, so every point counts as surface; mixed values -> we stop
@@ -177,7 +183,7 @@ dtm_da_nuvola <- function(percorso, nome,
     #dtm_blocco on every chunk, then merge
     dtm <- senza_avviso_ritorni(catalog_map(ctg_bassi, dtm_blocco, risoluzione = r))
     names(dtm) <- "dtm"
-    salva_tif(dtm, file.path(cartella_dtm, paste0(nome, "_dtm_", etichetta_cm(r), ".tif")))
+    salva_tif(dtm, file_dtm(cartella_dtm, nome, r))
 
     #all the elevations of the DTM in a vector, only the pixels with a value
     v <- values(dtm, mat = FALSE)
