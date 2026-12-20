@@ -3,7 +3,7 @@ library(ggplot2)
 cartella_tesi <- path.expand("~/tesi")
 file_api   <- file.path(cartella_tesi, "dati", "campo",
                         "ANTENNA_2025_api_pantrap_transetti.xlsx")
-file_figura <- file.path(cartella_tesi, "dati", "campo",
+file_figura <- file.path(cartella_tesi, "figure",
                          "schema_plot_turni_pantrap_transetti.png")
 
 plot_nomi <- c("Antissa", "Charamida", "Nifida", "Sigri", "Xyta")
