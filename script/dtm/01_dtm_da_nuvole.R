@@ -22,8 +22,9 @@ risoluzioni <- c(0.10, 0.25, 0.50)
 #cell where the lowest point is searched: "the lowest points every 50 cm" (Torresani). Ceola used 0.1 m in her code, but the reference is the paper
 passo_suolo <- 0.5
 
-#max memory per chunk (GB), it decides the chunk side (function lato_blocchi); with 16 GB of RAM it leaves room for the rest, if R stops for memory lower it
-memoria_gb <- 4
+#side of the chunks in meters: the cloud is read 100 x 100 m at a time, a whole plot does not fit in 16 GB of RAM
+#not from the paper and it does not change the DTM (the claude_check test gives the same lowest points in chunks and in one block): if R stops for memory lower it (e.g. 50)
+lato_blocco <- 100
 
 #meters of margin around the chunks of the DTM, so the triangulation near the borders is the same as with all the points
 margine_blocco <- 10
@@ -94,7 +95,7 @@ for (p in names(volo_dtm)) {
     nome           = p,
     risoluzioni    = risoluzioni,
     passo_suolo    = passo_suolo,
-    memoria_gb     = memoria_gb,
+    lato_blocco    = lato_blocco,
     margine_blocco = margine_blocco,
     cartella_dtm   = cartella_dtm
   )
