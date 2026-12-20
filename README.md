@@ -110,7 +110,7 @@ The same plot-level table is the basis for a later comparison with Sentinel-2 an
 
 All the scripts are in [`script/`](script/). They are numbered in the order, the tests on synthetic data written by Claude,
 Script 
-| [`dtm/01_funzioni_dtm.R`](script/dtm/01_funzioni_dtm.R) | Functions for the DTM: list of flights, plot of a flight, returns of the cloud, opening in chunks with the spatial index, (not working in 16 gb pc, claude made chunk size from the memory, pazzesco) lowest points, DTM of a chunk, saving, table of checks | | |
+| [`dtm/01_funzioni_dtm.R`](script/dtm/01_funzioni_dtm.R) | Functions for the DTM: list of flights, plot of a flight, returns of the cloud, opening in chunks with the spatial index, (not working in 16 gb pc, claude made chunk size from the memory, pazzesco) lowest points, DTM of a chunk, saving, table of checks 
 | [`dtm/01_dtm_da_nuvole.R`](script/dtm/01_dtm_da_nuvole.R) | DTM of every plot at 10, 25 and 50 cm, from the flight written in `volo_dtm` (lowest points every 50 cm, then `dsmtin`)
 | [`claude_check/01_prova_simulata.R`](script/claude_check/01_prova_simulata.R) 
 | [`dtm/02_funzioni_controllo.R`](script/dtm/02_funzioni_controllo.R) 
