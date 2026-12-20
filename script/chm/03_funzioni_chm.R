@@ -30,7 +30,6 @@ chm_da_nuvola <- function(percorso, volo, file_dtm,
   message("Volo ", volo)
   #the margin is needed so the triangles near the border of the chunk are the same as with the whole cloud
   ctg <- apri_nuvola(percorso, margine = margine_blocco)
-  ritorni <- controlla_ritorni(ctg)
   n_punti <- npoints(ctg)
   #suppressMessages hides the lidR tip on small chunks
   suppressMessages(opt_chunk_size(ctg) <- lato_blocco)
@@ -73,7 +72,6 @@ chm_da_nuvola <- function(percorso, volo, file_dtm,
       densita_punti_m2 = round(mean(den[ok]), 1),
       #pixels without points: there the DSM comes only from the nearby triangles
       perc_pixel_vuoti = round(100 * mean(den[ok] == 0), 2),
-      ritorni          = ritorni,
       pixel_validi     = sum(ok),
       chm_min          = min(v[ok]),
       #we look at them, but we do not set them to zero (not in the paper)
