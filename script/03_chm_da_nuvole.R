@@ -1,6 +1,6 @@
 #03_chm_da_nuvole.R: DSM from the point clouds and CHM = DSM - DTM at 10, 25 and 50 cm, as Torresani et al. 2024 (p. 4) -> https://doi.org/10.1038/s41598-023-50308-9
 #the DTM comes from script 01, the functions are in 03_funzioni_chm.R
-#single DTM per plot (proposal V14): if for a plot we choose the date with less vegetation, we write it in dtm_unico and all the dates of the plot subtract that DTM; if dtm_unico is empty every flight uses its own DTM
+#single DTM per plot (proposal V14): if for a plot we choose the date with less vegetation,we write it in dtm_unico and all the dates of the plot subtract that DTM; if dtm_unico is empty every flight uses its own DTM
 #gives for every flight and resolution: dati/drone/dsm/<flight>_dsm_lidr_<r>cm.tif (DSM), risultati/chm/<flight>_chm_<r>cm.tif (CHM), risultati/chm/<flight>_densita_<r>cm.tif (points per m2 in every pixel) and risultati/chm/controlli_chm.csv
 cartella_tesi <- path.expand("~/tesi")
 #it loads also 01_funzioni_dtm.R (lidR, terra and the common functions)
