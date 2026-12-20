@@ -59,8 +59,7 @@ stopifnot(all(file.exists(file_dtm(cartella_dtm_prova, "simulato", c(0.1, 0.25, 
 c03 <- chm_da_nuvola(voli$percorso, voli$volo, cartella_dtm_prova, lato_blocco = 50,
                      cartella_dsm = file.path(cartella_prova, "dsm"),
                      cartella_chm = file.path(cartella_prova, "chm"))
-print(c03[, c("risoluzione_cm", "dtm_usato", "densita_punti_m2", "perc_pixel_vuoti",
-              "perc_negativi", "chm_mediana", "chm_p99", "chm_max")])
+print(c03[, c("risoluzione_cm", "dtm_usato", "perc_negativi", "chm_mediana", "chm_max")])
 
 
 # ---------------------------------------------------------------------
