@@ -1,20 +1,3 @@
-# =============================================================================
-# fig_schema_plot_turni.R
-# Figura esplicativa del disegno di campionamento ANTENNA 2025:
-# una griglia con 4 righe (turni) e 5 colonne (plot). Ogni casella è un plot
-# in quel turno: dentro ci sono le 9 pan trap con il numero di api catturate
-# e un rettangolo che rappresenta il transetto con il numero di api contate.
-#
-# ATTENZIONE: la posizione delle 9 trappole nel quadrato è SCHEMATICA
-# (stazioni 1-9 in griglia 3 × 3), non quella reale: le coordinate delle
-# stazioni non sono ancora arrivate. Anche il transetto è solo un simbolo.
-#
-# I numeri vengono letti dal file originale di ANTENNA con le stesse regole
-# della Tabella plot × data:
-#   - individui = somma della colonna Abundance;
-#   - righe senza Abundance o senza un turno valido (1-4) non contate.
-# =============================================================================
-
 library(readxl)    
 library(ggplot2)   
 cartella_tesi <- path.expand("~/tesi")
