@@ -43,9 +43,9 @@ HVH and SVH are two measures of the same heterogeneity, not competing hypotheses
 
 Method of [Torresani et al. 2024](https://doi.org/10.1038/s41598-023-50308-9) (pp. 4-6), with lidR in R.
 
-1. **DTM** from the point cloud of each flight: lowest points every 50 cm, then `rasterize_canopy` with the `dsmtin` algorithm, at 10, 25 and 50 cm (script 01).
+1. **DTM**, one per plot: lowest points every 50 cm, then `rasterize_canopy` with the `dsmtin` algorithm, at 10, 25 and 50 cm (script 01). It is made once, from the flight whose orthomosaic shows the most bare soil (how to measure this is still open; for now the flight is chosen by eye), and used for all four rounds, so that the differences in the CHM between rounds come from the vegetation and not from the DTM.
 2. **Check of the DTM** against a LiDAR DTM, if one is available: random points (10 per area), linear regression drone ~ LiDAR, R2 and p-value, at 50 cm (script 02). In addition: mean difference and RMSE in meters.
-3. **DSM and CHM**: DSM with `dsmtin` from all the points, CHM = DSM - DTM, at 10, 25 and 50 cm; one resolution will be chosen as the main one (script 03). Negative CHM values are counted, not set to zero.
+3. **DSM and CHM**: DSM with `dsmtin` from all the points, CHM = DSM of each flight - DTM of its plot, at 10, 25 and 50 cm; one resolution will be chosen as the main one (script 03). Negative CHM values are counted, not set to zero.
 4. **Check of the CHM** against a LiDAR CHM on vegetation patches visible in both models: one random point per patch, same regression (script 04).
 
 The LiDAR is only a check: it does not enter in the DTM. DSM and DTM must have the same vertical reference. The lowest-point filter can follow the canopy of shrubs wider than the 50 cm cell (seen in the synthetic tests); how the DTM represents large rocks has to be checked before heights are interpreted.
@@ -117,13 +117,13 @@ All the scripts are in [`script/`](script/). They are numbered in the order of t
 
 | Script | What it does | Reads | Writes |
 | --- | --- | --- | --- |
-| [`01_funzioni_dtm.R`](script/01_funzioni_dtm.R) | Functions for the DTM: list of flights, returns of the cloud, opening in chunks with the spatial index, chunk size from the memory, lowest points, DTM of a chunk, saving, table of checks | | |
-| [`01_dtm_da_nuvole.R`](script/01_dtm_da_nuvole.R) | DTM of every flight at 10, 25 and 50 cm (lowest points every 50 cm, then `dsmtin`) | point clouds in `dati/drone/nuvole` | `dati/drone/dtm`: lowest points, DTM, `controlli_dtm.csv` |
+| [`01_funzioni_dtm.R`](script/01_funzioni_dtm.R) | Functions for the DTM: list of flights, plot of a flight, returns of the cloud, opening in chunks with the spatial index, chunk size from the memory, lowest points, DTM of a chunk, saving, table of checks | | |
+| [`01_dtm_da_nuvole.R`](script/01_dtm_da_nuvole.R) | DTM of every plot at 10, 25 and 50 cm, from the flight written in `volo_dtm` (lowest points every 50 cm, then `dsmtin`) | point clouds in `dati/drone/nuvole` | `dati/drone/dtm`: lowest points, DTM, `controlli_dtm.csv` |
 | [`01_prova_simulata.R`](script/01_prova_simulata.R) | Test of script 01 on a synthetic cloud with known terrain: chunks against one block, DTM against the true terrain | none (synthetic) | temporary folder |
 | [`02_funzioni_controllo.R`](script/02_funzioni_controllo.R) | Functions for the checks: values under points, random points, regression with R2, p-value, mean difference and RMSE, plot with the 1:1 line | | |
 | [`02_controllo_dtm_lidar.R`](script/02_controllo_dtm_lidar.R) | Check of the drone DTM against the LiDAR DTM of a plot | LiDAR DTM in `dati/drone/lidar`, drone DTM at 50 cm | `dati/drone/controlli`: points, statistics, figure |
 | [`03_funzioni_chm.R`](script/03_funzioni_chm.R) | Functions for the DSM and the CHM (DSM = `dsmtin` on all the points, CHM = DSM - DTM, points per pixel as a check) | | |
-| [`03_chm_da_nuvole.R`](script/03_chm_da_nuvole.R) | DSM and CHM of every flight at 10, 25 and 50 cm, with the option of a single DTM per plot | point clouds, DTM from script 01 | `dati/drone/dsm`, `risultati/chm`: DSM, CHM, density, `controlli_chm.csv` |
+| [`03_chm_da_nuvole.R`](script/03_chm_da_nuvole.R) | DSM and CHM of every flight at 10, 25 and 50 cm; every flight subtracts the DTM of its plot | point clouds, DTM from script 01 | `dati/drone/dsm`, `risultati/chm`: DSM, CHM, density, `controlli_chm.csv` |
 | [`04_controllo_chm_lidar.R`](script/04_controllo_chm_lidar.R) | Check of the drone CHM against the LiDAR CHM on shrub polygons | LiDAR DSM and DTM, shrub polygons, drone CHM at 50 cm | `dati/drone/controlli`: points, statistics, figure |
 | [`prova_simulata_02_04.R`](script/prova_simulata_02_04.R) | The four steps in a row on a synthetic scene, with a fake LiDAR that knows the true terrain and surface | none (synthetic) | temporary folder |
 

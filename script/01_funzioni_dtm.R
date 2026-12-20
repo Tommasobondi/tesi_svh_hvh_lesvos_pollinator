@@ -1,6 +1,7 @@
 #01_funzioni_dtm.R: functions to build the DTM (terrain model) from a drone point cloud
 #method of Torresani et al. 2024 (p. 4): lowest points every 50 cm, then rasterize_canopy with dsmtin -> https://doi.org/10.1038/s41598-023-50308-9
 #only the DTM here, DSM and CHM (DSM - DTM) come later, in script 03
+#one DTM per plot, from one flight, valid for all the dates of the plot (proposal V14, decided 20 December 2026)
 #lidR is the package for point clouds -> https://r-lidar.github.io/lidRbook/
 library(lidR)
 #terra is for rasters -> https://rspatial.github.io/terra/
@@ -38,6 +39,11 @@ elenca_voli <- function(cartella) {
     stop("Due voli con lo stesso nome: ",
          paste(voli$volo[duplicated(voli$volo)], collapse = ", "))
   voli
+}
+
+#from the flight name to the plot name: flights are <plot>_t<round>, "plotA_t3" -> "plotA"
+plot_del_volo <- function(volo) {
+  sub("_t[0-9]+$", "", volo)
 }
 
 #dsmtin uses ONLY the points with ReturnNumber = 1 (first returns), see the function pitfree in lidR 4.3.4
@@ -148,12 +154,12 @@ salva_tif <- function(r, file) {
               gdal = c("COMPRESS=DEFLATE", "PREDICTOR=3", "TILED=YES"))
 }
 
-#from the flight to the DTM at three resolutions
-#percorso = a .las/.laz file or a folder of tiles (one flight), volo = flight name used in the file names, risoluzioni = pixel side in meters (Torresani: 0.10, 0.25, 0.50),
+#from one flight to the DTM at three resolutions
+#percorso = a .las/.laz file or a folder of tiles (the flight chosen for the plot), nome = name used in the files (the plot, one DTM per plot), risoluzioni = pixel side in meters (Torresani: 0.10, 0.25, 0.50),
 #passo_suolo = side of the cell of the lowest point (Torresani: 0.5 m), memoria_gb = max memory per chunk, margine_blocco = margin around the chunks of the DTM (m),
 #lato_blocco = if given, use this chunk side instead of computing it, cartella_dtm = where to save lowest points and DTM
 #it returns a table of checks, one row per resolution
-dtm_da_nuvola <- function(percorso, volo,
+dtm_da_nuvola <- function(percorso, nome,
                           risoluzioni = c(0.10, 0.25, 0.50),
                           passo_suolo = 0.5,
                           memoria_gb = 4,
@@ -163,7 +169,7 @@ dtm_da_nuvola <- function(percorso, volo,
 
   #to know how long it takes
   inizio <- Sys.time()
-  message("Volo ", volo)
+  message("DTM di ", nome)
 
   #step 1: lowest points every 50 cm, reading the cloud only once
   ctg <- apri_nuvola(percorso, margine = 1)
@@ -182,7 +188,7 @@ dtm_da_nuvola <- function(percorso, volo,
   punti_bassi <- senza_avviso_ritorni(
     catalog_map(ctg, punti_bassi_blocco, passo = passo_suolo))
   n_bassi <- npoints(punti_bassi)
-  file_bassi <- file.path(cartella_dtm, paste0(volo, "_punti_bassi.laz"))
+  file_bassi <- file.path(cartella_dtm, paste0(nome, "_punti_bassi.laz"))
   #we save the lowest points: they are the DTM before the triangulation, look at them in CloudCompare or QGIS to see where the DTM climbs on vegetation or rocks
   senza_avviso_ritorni(writeLAS(punti_bassi, file_bassi))
   #free the memory
@@ -203,13 +209,13 @@ dtm_da_nuvola <- function(percorso, volo,
     #dtm_blocco on every chunk, then merge
     dtm <- senza_avviso_ritorni(catalog_map(ctg_bassi, dtm_blocco, risoluzione = r))
     names(dtm) <- "dtm"
-    salva_tif(dtm, file.path(cartella_dtm, paste0(volo, "_dtm_", etichetta_cm(r), ".tif")))
+    salva_tif(dtm, file.path(cartella_dtm, paste0(nome, "_dtm_", etichetta_cm(r), ".tif")))
 
     #all the elevations of the DTM in a vector, only the pixels with a value
     v <- values(dtm, mat = FALSE)
     v <- v[!is.na(v)]
     controlli[[length(controlli) + 1]] <- data.frame(
-      volo           = volo,
+      plot           = nome,
       risoluzione_cm = r * 100,
       n_punti        = n_punti,
       n_punti_bassi  = n_bassi,
@@ -234,11 +240,12 @@ dtm_da_nuvola <- function(percorso, volo,
   controlli
 }
 
-#add the rows of a flight to the table of checks; if the flight is already there (script run again) its old rows are replaced
-salva_controlli <- function(controlli, file) {
+#add the rows of a plot or of a flight to the table of checks; chiave = the column that says whose rows they are ("plot" for the DTM, "volo" for the CHM)
+#if they are already there (script run again) the old rows are replaced
+salva_controlli <- function(controlli, file, chiave = "volo") {
   if (file.exists(file)) {
     vecchia <- read.csv(file)
-    vecchia <- vecchia[!vecchia$volo %in% controlli$volo, , drop = FALSE]
+    vecchia <- vecchia[!vecchia[[chiave]] %in% controlli[[chiave]], , drop = FALSE]
     controlli <- rbind(vecchia[, names(controlli)], controlli)
   }
   write.csv(controlli, file, row.names = FALSE)

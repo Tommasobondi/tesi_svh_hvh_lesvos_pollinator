@@ -55,20 +55,20 @@ confronto <- function(drone, lidar) {
 grafico_confronto <- function(punti, file, titolo, etichetta) {
   #PNG image
   png(file, width = 1600, height = 1600, res = 200)
-  plot(punti$lidar, punti$drone, pch = 19, col = factor(punti$volo),
+  plot(punti$lidar, punti$drone, pch = 19, col = factor(punti$nome),
        xlab = paste(etichetta, "LiDAR (m)"), ylab = paste(etichetta, "drone (m)"),
        main = titolo, asp = 1)
   #1:1 line: where the points should be
   abline(0, 1, lty = 2)
-  legend("topleft", legend = levels(factor(punti$volo)),
-         col = seq_along(levels(factor(punti$volo))), pch = 19, bty = "n")
+  legend("topleft", legend = levels(factor(punti$nome)),
+         col = seq_along(levels(factor(punti$nome))), pch = 19, bty = "n")
   #closes and saves the file
   invisible(dev.off())
 }
 
-#drone DTM (one or more dates) against the LiDAR DTM
-#file_dtm_lidar = LiDAR DTM raster, file_dtm_drone = named vector: flight name -> file of the DTM at 50 cm, n_punti = random points (Torresani: 10 per area)
-#the same points are used for all the dates: the ground does not change
+#drone DTM against the LiDAR DTM
+#file_dtm_lidar = LiDAR DTM raster, file_dtm_drone = named vector: name -> file of the DTM at 50 cm (usually one, the DTM of the plot), n_punti = random points (Torresani: 10 per area)
+#if there is more than one DTM, the same points are used for all
 controllo_dtm <- function(file_dtm_lidar, file_dtm_drone, n_punti = 10, seme = 2026) {
   lidar <- rast(file_dtm_lidar)
   #one raster per flight
@@ -80,8 +80,8 @@ controllo_dtm <- function(file_dtm_lidar, file_dtm_drone, n_punti = 10, seme = 2
   for (v in names(droni)) {
     d <- valori_nei_punti(droni[[v]], punti)
     l <- valori_nei_punti(lidar, punti)
-    tabella[[v]]     <- data.frame(volo = v, x = xy[, 1], y = xy[, 2], drone = d, lidar = l)
-    statistiche[[v]] <- cbind(volo = v, confronto(d, l))
+    tabella[[v]]     <- data.frame(nome = v, x = xy[, 1], y = xy[, 2], drone = d, lidar = l)
+    statistiche[[v]] <- cbind(nome = v, confronto(d, l))
   }
   list(punti = do.call(rbind, tabella), statistiche = do.call(rbind, statistiche))
 }
@@ -107,8 +107,8 @@ controllo_chm <- function(file_dsm_lidar, file_dtm_lidar, file_chm_drone,
   for (v in names(file_chm_drone)) {
     d <- valori_nei_punti(rast(file_chm_drone[[v]]), punti)
     l <- valori_nei_punti(chm_l, punti)
-    tabella[[v]]     <- data.frame(volo = v, x = xy[, 1], y = xy[, 2], drone = d, lidar = l)
-    statistiche[[v]] <- cbind(volo = v, confronto(d, l))
+    tabella[[v]]     <- data.frame(nome = v, x = xy[, 1], y = xy[, 2], drone = d, lidar = l)
+    statistiche[[v]] <- cbind(nome = v, confronto(d, l))
   }
   list(punti = do.call(rbind, tabella), statistiche = do.call(rbind, statistiche))
 }

@@ -42,9 +42,12 @@ rm(las, x, y, z); invisible(gc())
 
 #2. scripts 01 and 03: DTM and CHM (in chunks of 50 m, to test the chunks)
 voli <- elenca_voli(file.path(cartella_prova, "nuvole"))
-c01 <- dtm_da_nuvola(voli$percorso, voli$volo, lato_blocco = 50,
+#one DTM per plot: the flight "simulato_t1" makes the DTM of the plot "simulato"
+c01 <- dtm_da_nuvola(voli$percorso, plot_del_volo(voli$volo), lato_blocco = 50,
                      cartella_dtm = file.path(cartella_prova, "dtm"))
-file_dtm <- function(r) file.path(cartella_prova, "dtm", paste0("simulato_t1_dtm_", etichetta_cm(r), ".tif"))
+file_dtm <- function(r) file.path(cartella_prova, "dtm", paste0("simulato_dtm_", etichetta_cm(r), ".tif"))
+#the three DTMs have the name of the plot
+stopifnot(all(file.exists(file_dtm(c(0.1, 0.25, 0.5)))))
 c03 <- chm_da_nuvola(voli$percorso, voli$volo, file_dtm, lato_blocco = 50,
                      cartella_dsm = file.path(cartella_prova, "dsm"),
                      cartella_chm = file.path(cartella_prova, "chm"))
@@ -65,7 +68,7 @@ writeVector(poligoni, file.path(cartella_prova, "lidar", "simulato_arbusti.gpkg"
 
 #4. scripts 02 and 04: the checks
 r02 <- controllo_dtm(file.path(cartella_prova, "lidar", "simulato_dtm_lidar.tif"),
-                     c(simulato_t1 = file_dtm(0.5)), n_punti = 10)
+                     c(simulato = file_dtm(0.5)), n_punti = 10)
 cat("\nControllo DTM (10 punti a caso, come Torresani):\n"); print(r02$statistiche)
 
 r04 <- controllo_chm(file.path(cartella_prova, "lidar", "simulato_dsm_lidar.tif"),

@@ -19,7 +19,7 @@ dsm_blocco <- function(las, risoluzione) {
 }
 
 #DSM from the cloud, then CHM = DSM - DTM
-#file_dtm = function: resolution -> file of the DTM to subtract (the DTM of the flight, or the single DTM of the plot); the other arguments are as in script 01
+#file_dtm = function: resolution -> file of the DTM to subtract (the DTM of the plot, from script 01); the other arguments are as in script 01
 #it returns a table of checks, one row per resolution
 chm_da_nuvola <- function(percorso, volo, file_dtm,
                           risoluzioni = c(0.10, 0.25, 0.50),

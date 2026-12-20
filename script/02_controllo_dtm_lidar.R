@@ -1,8 +1,8 @@
 #02_controllo_dtm_lidar.R: check of the drone DTM (script 01) with the DTM of a LiDAR, as Torresani et al. 2024 (p. 5) -> https://doi.org/10.1038/s41598-023-50308-9
 #random points, linear regression drone ~ LiDAR, R2 and p-value, at 50 cm; in addition mean difference and RMSE (proposal V14)
 #the LiDAR is ONLY for checking: it does not enter in the DTM (questions V6, V14)
-#if it covers only one plot, the four dates of that plot are checked with the same points (the ground does not change between March and June)
-#needs dati/drone/lidar/<plot>_dtm_lidar.tif and the drone DTMs dati/drone/dtm/<plot>_t<turn>_dtm_50cm.tif (script 01)
+#the drone DTM is one per plot (script 01): the DTM of the plot covered by the LiDAR is checked
+#needs dati/drone/lidar/<plot>_dtm_lidar.tif and the drone DTM dati/drone/dtm/<plot>_dtm_50cm.tif (script 01)
 #gives in dati/drone/controlli/: controllo_dtm_<plot>_punti.csv, _statistiche.csv and .png (drone against LiDAR with the 1:1 line)
 cartella_tesi <- path.expand("~/tesi")
 #etichetta_cm is in the first file of functions
@@ -10,7 +10,7 @@ source(file.path(cartella_tesi, "script/01_funzioni_dtm.R"))
 source(file.path(cartella_tesi, "script/02_funzioni_controllo.R"))
 
 #1. parameters
-#name of the plot covered by the LiDAR (for example "Chita"): to write when ANTENNA answers question V6; the flights of the plot are the DTMs whose name starts with it
+#name of the plot covered by the LiDAR (for example "Chita"): to write when ANTENNA answers question V6
 plot_lidar <- NA
 
 #Torresani et al. 2024 (p. 5) check at 50 cm, the resolution of the LiDAR
@@ -35,13 +35,12 @@ if (is.na(plot_lidar))
 file_lidar <- file.path(cartella_lidar, paste0(plot_lidar, "_dtm_lidar.tif"))
 if (!file.exists(file_lidar)) stop("Manca il DTM del LiDAR: ", file_lidar)
 
-#the drone DTMs of that plot, at the resolution of the check
-file_drone <- list.files(cartella_dtm, full.names = TRUE,
-                         pattern = paste0("^", plot_lidar, ".*_dtm_", etichetta_cm(risoluzione), "\\.tif$"))
-if (length(file_drone) == 0) stop("Nessun DTM del drone per il plot ", plot_lidar, " in ", cartella_dtm)
-#the name of every element is the name of the flight
-names(file_drone) <- sub(paste0("_dtm_", etichetta_cm(risoluzione), "\\.tif$"), "", basename(file_drone))
-message("Controllo di ", length(file_drone), " DTM: ", paste(names(file_drone), collapse = ", "))
+#the drone DTM of that plot, at the resolution of the check
+file_drone <- file.path(cartella_dtm, paste0(plot_lidar, "_dtm_", etichetta_cm(risoluzione), ".tif"))
+if (!file.exists(file_drone)) stop("Manca il DTM del drone del plot ", plot_lidar, ": ", file_drone)
+#the name shows in the tables and in the figure
+names(file_drone) <- plot_lidar
+message("Controllo del DTM del plot ", plot_lidar)
 
 #3. check and save
 risultato <- controllo_dtm(file_lidar, file_drone, n_punti = n_punti, seme = seme)

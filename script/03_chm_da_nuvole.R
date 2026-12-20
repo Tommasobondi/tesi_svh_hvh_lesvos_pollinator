@@ -1,6 +1,6 @@
 #03_chm_da_nuvole.R: DSM from the point clouds and CHM = DSM - DTM at 10, 25 and 50 cm, as Torresani et al. 2024 (p. 4) -> https://doi.org/10.1038/s41598-023-50308-9
 #the DTM comes from script 01, the functions are in 03_funzioni_chm.R
-#single DTM per plot (proposal V14): if for a plot we choose the date with less vegetation,we write it in dtm_unico and all the dates of the plot subtract that DTM; if dtm_unico is empty every flight uses its own DTM
+#one DTM per plot (proposal V14, decided 20 December 2026): made once by script 01, every flight of the plot (the four dates) subtracts it
 #gives for every flight and resolution: dati/drone/dsm/<flight>_dsm_lidr_<r>cm.tif (DSM), risultati/chm/<flight>_chm_<r>cm.tif (CHM), risultati/chm/<flight>_densita_<r>cm.tif (points per m2 in every pixel) and risultati/chm/controlli_chm.csv
 cartella_tesi <- path.expand("~/tesi")
 #it loads also 01_funzioni_dtm.R (lidR, terra and the common functions)
@@ -19,20 +19,15 @@ memoria_gb     <- 4
 margine_blocco <- 10
 sovrascrivi    <- FALSE
 
-#empty: every flight subtracts its own DTM. For a single DTM per plot write plot = flight to take the DTM from, for example c(Chita = "Chita_t1")
-#the plot of a flight is the name of the flight without the final "_t<turn>"
-dtm_unico <- c()
-
 dir.create(file.path(cartella_tesi, "risultati/tmp_terra"), showWarnings = FALSE, recursive = TRUE)
 terraOptions(tempdir = file.path(cartella_tesi, "risultati/tmp_terra"))
 
-#2. which DTM for every flight
-#it returns a function: given the resolution, it gives the file of the DTM
+#2. which DTM for every flight: the one of its plot
+#it returns a function: given the resolution, it gives the file of the DTM of the plot
 dtm_del_volo <- function(volo) {
-  #"Chita_t3" -> "Chita"
-  plot <- sub("_t[0-9]+$", "", volo)
-  sorgente <- if (plot %in% names(dtm_unico)) dtm_unico[[plot]] else volo
-  function(r) file.path(cartella_dtm, paste0(sorgente, "_dtm_", etichetta_cm(r), ".tif"))
+  #"plotA_t3" -> "plotA"
+  plot <- plot_del_volo(volo)
+  function(r) file.path(cartella_dtm, paste0(plot, "_dtm_", etichetta_cm(r), ".tif"))
 }
 
 #3. loop on the flights
@@ -47,11 +42,11 @@ if (nrow(voli) == 0)
 for (i in seq_len(nrow(voli))) {
   volo <- voli$volo[i]
   file_dtm <- dtm_del_volo(volo)
-  #if the DTM is missing: warning and next flight (script 01 first)
+  #if the DTM of the plot is missing: warning and next flight (script 01 first)
   mancano <- !file.exists(file_dtm(risoluzioni))
   if (any(mancano)) {
-    warning("Volo ", volo, ": manca il DTM (", paste(basename(file_dtm(risoluzioni))[mancano], collapse = ", "),
-            "). Prima lo script 01.")
+    warning("Volo ", volo, ": manca il DTM del suo plot (", paste(basename(file_dtm(risoluzioni))[mancano], collapse = ", "),
+            "). Prima lo script 01, con il plot in volo_dtm.")
     next
   }
   #skip the flights already done
