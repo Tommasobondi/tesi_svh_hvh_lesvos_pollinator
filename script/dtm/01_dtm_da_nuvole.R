@@ -9,7 +9,7 @@
 cartella_tesi <- path.expand("~/tesi")
 
 #source runs the other file: it loads lidR, terra and the functions of the DTM
-source(file.path(cartella_tesi, "script/01_funzioni_dtm.R"))
+source(file.path(cartella_tesi, "script/dtm/01_funzioni_dtm.R"))
 
 #all in dati/: products of the ANTENNA data, not published, out of git
 cartella_nuvole <- file.path(cartella_tesi, "dati/drone/nuvole")

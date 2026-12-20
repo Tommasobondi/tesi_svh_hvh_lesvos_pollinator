@@ -2,7 +2,7 @@
 #DSM: rasterize_canopy of lidR with "dsmtin", from all the points of the cloud, at 10, 25 and 50 cm; CHM: "the difference between the DSM and DTM"
 #the DTM comes from script 01 (same grid, that starts from 0,0); the common functions (chunks, returns, saving) are in 01_funzioni_dtm.R
 #NB negative values of the CHM are not set to zero: it is not in the paper
-source(file.path(path.expand("~/tesi"), "script/01_funzioni_dtm.R"))
+source(file.path(path.expand("~/tesi"), "script/dtm/01_funzioni_dtm.R"))
 
 #DSM and points per pixel of one chunk (from catalog_map)
 dsm_blocco <- function(las, risoluzione) {

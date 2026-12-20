@@ -4,7 +4,7 @@
 #gives for every flight and resolution: dati/drone/dsm/<flight>_dsm_lidr_<r>cm.tif (DSM), risultati/chm/<flight>_chm_<r>cm.tif (CHM), risultati/chm/<flight>_densita_<r>cm.tif (points per m2 in every pixel) and risultati/chm/controlli_chm.csv
 cartella_tesi <- path.expand("~/tesi")
 #it loads also 01_funzioni_dtm.R (lidR, terra and the common functions)
-source(file.path(cartella_tesi, "script/03_funzioni_chm.R"))
+source(file.path(cartella_tesi, "script/chm/03_funzioni_chm.R"))
 
 #1. parameters
 cartella_nuvole <- file.path(cartella_tesi, "dati/drone/nuvole")

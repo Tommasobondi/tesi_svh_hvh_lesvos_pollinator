@@ -6,8 +6,8 @@
 #gives in dati/drone/controlli/: controllo_chm_<plot>_punti.csv, _statistiche.csv and .png
 cartella_tesi <- path.expand("~/tesi")
 #etichetta_cm is in the first file of functions
-source(file.path(cartella_tesi, "script/01_funzioni_dtm.R"))
-source(file.path(cartella_tesi, "script/02_funzioni_controllo.R"))
+source(file.path(cartella_tesi, "script/dtm/01_funzioni_dtm.R"))
+source(file.path(cartella_tesi, "script/dtm/02_funzioni_controllo.R"))
 
 #1. parameters
 #name of the plot covered by the LiDAR (question V6), for example "Chita"; check at 50 cm (Torresani p. 5); same seed = same points
