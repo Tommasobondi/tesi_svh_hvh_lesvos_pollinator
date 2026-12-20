@@ -57,6 +57,7 @@ prepara_ritorni <- function(las) {
     return(las)
   }
   #mixed values are not normal for photogrammetry, dsmtin would drop points without telling
+  #it is the only check on the returns: it runs on every chunk, so with mixed values the script stops at the first chunk
   stop("ReturnNumber con valori misti (", paste(sort(unique(r)), collapse = ", "),
        "): non è una nuvola da fotogrammetria come ci aspettiamo. ",
        "Controllare con il laboratorio prima di andare avanti.")
@@ -70,18 +71,6 @@ senza_avviso_ritorni <- function(espressione) {
     if (grepl("return number equal to 0|number of returns", conditionMessage(w)))
       invokeRestart("muffleWarning")
   })
-}
-
-#reads 1 point every 1000 of the first file, to see if ReturnNumber is all 1, all 0 or mixed
-controlla_ritorni <- function(ctg) {
-  #select = "r" reads only the return number (X, Y, Z are always read), -keep_every_nth is a LAStools filter
-  campione <- senza_avviso_ritorni(
-    readLAS(ctg$filename[1], select = "r", filter = "-keep_every_nth 1000"))
-  r <- campione$ReturnNumber
-  if (all(r == 1L)) return("tutti 1")
-  if (all(r == 0L)) return("tutti 0, messi a 1")
-  stop("ReturnNumber con valori misti nel file ", basename(ctg$filename[1]),
-       ": controllare con il laboratorio.")
 }
 
 #readLAScatalog reads only the headers of the files, the points are read later, one chunk at a time
@@ -160,13 +149,11 @@ dtm_da_nuvola <- function(percorso, nome,
 
   #step 1: lowest points every 50 cm, reading the cloud only once
   ctg <- apri_nuvola(percorso, margine = 1)
-  #"tutti 1" or "tutti 0, messi a 1"
-  ritorni <- controlla_ritorni(ctg)
   n_punti <- npoints(ctg)
   #suppressMessages hides the lidR tip "chunk size smaller than 250 is likely to be irrelevant": here small chunks are needed for the memory
   suppressMessages(opt_chunk_size(ctg) <- lato_blocco)
-  message("  ", format(n_punti, big.mark = " "), " punti, ritorni: ", ritorni,
-          "; punti bassi a blocchi di ", lato_blocco, " m")
+  message("  ", format(n_punti, big.mark = " "), " punti; punti bassi a blocchi di ",
+          lato_blocco, " m")
 
   #lowest points of the whole flight, merged from the chunks
   punti_bassi <- senza_avviso_ritorni(
@@ -200,7 +187,6 @@ dtm_da_nuvola <- function(percorso, nome,
       risoluzione_cm = r * 100,
       n_punti        = n_punti,
       n_punti_bassi  = n_bassi,
-      ritorni        = ritorni,
       crs            = sf::st_crs(ctg)$Name,
       epsg           = sf::st_crs(ctg)$epsg,
       #TRUE if the file declares also the vertical reference (question V5)
