@@ -2,8 +2,8 @@
 #DTM: random points (10 per area), linear regression between the drone DTM and the LiDAR DTM, with R2 and p-value
 #CHM: one random point on every vegetation patch visible in both CHMs, same regression
 #the check is at 50 cm, the resolution of the LiDAR models of the paper
-#in addition to the paper (proposal V14 of the drone flights document, approved on 18 December 2026): mean difference (drone - LiDAR) and RMSE in meters, next to R2 and p-value
-#a mean difference almost equal in all the points can mean different vertical references between drone and LiDAR (question V5)
+#in addition to the paper: mean difference (drone - LiDAR) and RMSE in meters, next to R2 and p-value
+#a mean difference almost equal in all the points can mean different vertical references between drone and LiDAR 
 #terra for rasters and vectors -> https://rspatial.github.io/terra/
 library(terra)
 
