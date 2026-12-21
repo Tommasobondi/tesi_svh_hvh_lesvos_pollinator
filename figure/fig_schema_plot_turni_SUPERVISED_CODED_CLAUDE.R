@@ -38,14 +38,14 @@ cat("Totale pan trap:", sum(trappole$individui), "\n")
 transetti$turno <- factor(paste("Round", transetti$turno))
 trappole$turno  <- factor(paste("Round", trappole$turno))
 
-# Il grafico
-# Ogni "strato" (geom_) aggiunge un elemento; facet_grid ripete il disegno
+grafico
+# Ogni geom_) aggiunge un elemento; facet_grid ripete il disegno
 # in una casella per ogni combinazione turno × plot.
 # facet_grid: https://ggplot2.tidyverse.org/reference/facet_grid.html
 figura <- ggplot() +
   annotate("rect", xmin = 0, xmax = 10, ymin = 0, ymax = 10,
            fill = "grey97", colour = "grey40") +
-  annotate("rect", xmin = 0.6, xmax = 9.4, ymin = 0.7, ymax = 2.7,
+  annotate("rect", xmin = 0.6, xmax = 9.4, ymin = 0.7, ymax = 2.7
            fill = "#fde3b0", colour = "#b8860b") +
   geom_text(data = transetti,
             aes(x = 5, y = 1.7, label = paste("T", individui)),
@@ -58,6 +58,7 @@ figura <- ggplot() +
                     guide = "none") +
   facet_grid(turno ~ plot) +          # righe = turni, colonne = plot
   coord_equal(xlim = c(0, 10), ylim = c(0, 10), expand = FALSE) +  # quadrati
+#labs ok
   labs(title = "plot and sampling round",
        subtitle = "Circles: the 9 pan traps and transect") +
   theme_void() +
@@ -67,6 +68,7 @@ figura <- ggplot() +
         plot.background = element_rect(fill = "white", colour = NA),
         plot.margin = margin(10, 10, 10, 10),
         panel.spacing = unit(4, "pt"))
+#save new folder, issing, print ok
 dir.create(dirname(file_figura), showWarnings = FALSE)
 ggsave(file_figura, figura, width = 10, height = 8.5, dpi = 200)
 cat("Figura salvata in:", file_figura, "\n")
