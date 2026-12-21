@@ -38,14 +38,14 @@ cat("Totale pan trap:", sum(trappole$individui), "\n")
 transetti$turno <- factor(paste("Round", transetti$turno))
 trappole$turno  <- factor(paste("Round", trappole$turno))
 
-grafico
+#grafico
 # Ogni geom_) aggiunge un elemento; facet_grid ripete il disegno
 # in una casella per ogni combinazione turno × plot.
 # facet_grid: https://ggplot2.tidyverse.org/reference/facet_grid.html
 figura <- ggplot() +
   annotate("rect", xmin = 0, xmax = 10, ymin = 0, ymax = 10,
            fill = "grey97", colour = "grey40") +
-  annotate("rect", xmin = 0.6, xmax = 9.4, ymin = 0.7, ymax = 2.7
+  annotate("rect", xmin = 0.6, xmax = 9.4, ymin = 0.7, ymax = 2.7,
            fill = "#fde3b0", colour = "#b8860b") +
   geom_text(data = transetti,
             aes(x = 5, y = 1.7, label = paste("T", individui)),
