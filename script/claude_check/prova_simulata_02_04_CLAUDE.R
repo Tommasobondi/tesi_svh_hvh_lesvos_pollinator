@@ -9,7 +9,7 @@
 
 cartella_tesi <- path.expand("~/tesi")
 source(file.path(cartella_tesi, "script/chm/03_funzioni_chm.R"))        # carica anche 01_funzioni_dtm.R
-source(file.path(cartella_tesi, "script/dtm/02_funzioni_controllo.R"))
+source(file.path(cartella_tesi, "dtm/02_funzioni_controllo.R"))
 
 set.seed(2026)
 cartella_prova <- file.path(tempdir(), "prova_02_04")

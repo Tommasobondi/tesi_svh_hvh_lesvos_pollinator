@@ -23,7 +23,7 @@
 # =====================================================================
 
 cartella_tesi <- path.expand("~/tesi")
-source(file.path(cartella_tesi, "script/dtm/01_funzioni_dtm.R"))
+source(file.path(cartella_tesi, "dtm/01_funzioni_dtm.R"))
 
 set.seed(2026)
 # set.seed fissa i numeri casuali: la prova dà sempre lo stesso risultato.
