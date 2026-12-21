@@ -108,17 +108,17 @@ The same plot-level table is the basis for a later comparison with Sentinel-2 an
 
 ## Where the code is
 
-All the scripts are in [`script/`](script/). They are numbered in the order, the tests on synthetic data written by Claude,
+The scripts are in [`dtm/`](dtm/), [`chm/`](chm/) and [`claude_check/`](claude_check/). They are numbered in the order, the tests on synthetic data written by Claude,
 Script 
-| [`dtm/01_funzioni_dtm.R`](script/dtm/01_funzioni_dtm.R) | Functions for the DTM: list of flights, plot of a flight, returns of the cloud, opening in chunks with the spatial index, (not working in 16 gb pc, claude made chunk size from the memory, pazzesco) lowest points, DTM of a chunk, saving, table of checks 
-| [`dtm/01_dtm_da_nuvole.R`](script/dtm/01_dtm_da_nuvole.R) | DTM of every plot at 10, 25 and 50 cm, from the flight written in `volo_dtm` (lowest points every 50 cm, then `dsmtin`)
-| [`claude_check/01_prova_simulata.R`](script/claude_check/01_prova_simulata.R) 
-| [`dtm/02_funzioni_controllo.R`](script/dtm/02_funzioni_controllo.R) 
-| [`dtm/02_controllo_dtm_lidar.R`](script/dtm/02_controllo_dtm_lidar.R)
-| [`chm/03_funzioni_chm.R`](script/chm/03_funzioni_chm.R) 
-| [`chm/03_chm_da_nuvole.R`](script/chm/03_chm_da_nuvole.R) 
- [`chm/04_controllo_chm_lidar.R`](script/chm/04_controllo_chm_lidar.R) 
-[`claude_check/prova_simulata_02_04_CLAUDE.R`](script/claude_check/prova_simulata_02_04_CLAUDE.R) 
+| [`dtm/01_funzioni_dtm.R`](dtm/01_funzioni_dtm.R) | Functions for the DTM: list of flights, plot of a flight, returns of the cloud, opening in chunks with the spatial index, (not working in 16 gb pc, claude made chunk size from the memory, pazzesco) lowest points, DTM of a chunk, saving, table of checks 
+| [`dtm/01_dtm_da_nuvole.R`](dtm/01_dtm_da_nuvole.R) | DTM of every plot at 10, 25 and 50 cm, from the flight written in `volo_dtm` (lowest points every 50 cm, then `dsmtin`)
+| [`claude_check/01_prova_simulata.R`](claude_check/01_prova_simulata.R) 
+| [`dtm/02_funzioni_controllo.R`](dtm/02_funzioni_controllo.R) 
+| [`dtm/02_controllo_dtm_lidar.R`](dtm/02_controllo_dtm_lidar.R)
+| [`chm/03_funzioni_chm.R`](chm/03_funzioni_chm.R) 
+| [`chm/03_chm_da_nuvole.R`](chm/03_chm_da_nuvole.R) 
+ [`chm/04_controllo_chm_lidar.R`](chm/04_controllo_chm_lidar.R) 
+[`claude_check/prova_simulata_02_04_CLAUDE.R`](claude_check/prova_simulata_02_04_CLAUDE.R) 
 
 Notes:
 
