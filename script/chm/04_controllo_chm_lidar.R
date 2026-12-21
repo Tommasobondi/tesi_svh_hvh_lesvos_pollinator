@@ -10,7 +10,7 @@ source(file.path(cartella_tesi, "script/dtm/01_funzioni_dtm.R"))
 source(file.path(cartella_tesi, "script/dtm/02_funzioni_controllo.R"))
 
 #1. parameters
-#name of the plot covered by the LiDAR (question V6), for example "Chita"; check at 50 cm (Torresani p. 5); same seed = same points
+#plot covered by the LiDAR ( same seed = same points
 plot_lidar  <- NA
 risoluzione <- 0.50
 seme        <- 2026
