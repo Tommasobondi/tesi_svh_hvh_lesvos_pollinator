@@ -10,7 +10,7 @@ source(file.path(cartella_tesi, "script/dtm/01_funzioni_dtm.R"))
 source(file.path(cartella_tesi, "script/dtm/02_funzioni_controllo.R"))
 
 #1. parameters
-#name of the plot covered by the LiDAR (for example "Chita"): to write when ANTENNA answers question V6
+#name of the plot covered by the LiDAR 
 plot_lidar <- NA
 
 #Torresani et al. 2024 (p. 5) check at 50 cm, the resolution of the LiDAR
@@ -22,7 +22,7 @@ n_punti <- 10
 #seed of the random numbers: same seed, same points
 seme <- 2026
 
-#all in dati/: ANTENNA data not published, out of git
+#all in dati/: 
 cartella_dtm      <- file.path(cartella_tesi, "dati/drone/dtm")
 cartella_lidar    <- file.path(cartella_tesi, "dati/drone/lidar")
 cartella_controlli <- file.path(cartella_tesi, "dati/drone/controlli")
