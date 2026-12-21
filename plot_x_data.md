@@ -10,7 +10,7 @@
 - 5 plots of 600 × 600 m ([Papadopoulou et al. 2026](https://doi.org/10.5194/ica-abs-12-109-2026)).
 - 4 sampling rounds for each plot, and in each round the drone flight, the transect walk across the plot and the pan trap collection were done on the same day.
 - Unit of analysis: plot × round, so 20 observations, that are 4 repeated measures on each of the 5 plots.
-- Main analysis: the transects and pan traps at plot level. The pan traps are a secondary and exploratory analysis, on their own, starting from a table of counts and zeros by round, plot and station. The two methods can catch different groups of bees, and this is a difference to describe.
+- Main analysis: the transects and pan traps at plot level. The role of the pan traps, main or secondary, is still under discussion; for now they are an exploratory analysis on their own, starting from a table of counts and zeros by round, plot and station. The two methods can catch different groups of bees, and this is a difference to describe.
 
 ## Data
 
