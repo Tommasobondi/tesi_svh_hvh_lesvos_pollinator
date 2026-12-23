@@ -1,8 +1,5 @@
 # Scripts: map and order
 
-All the scripts are in R. The paths start from `~/tesi`, the project folder, and the data are not in this repository (ANTENNA 2025 data, not published).
-
-## Map
 
 ```
 dtm/            terrain model and its check
@@ -23,7 +20,7 @@ figure/
 
 ## Order
 
-ps. The files `_funzioni_` only hold functions, the other scripts load them with `source()`
+`_funzioni_` only hold functions-> other scripts load them 
 
 | Step | Script | Needs | Gives |
 | 1 | [`dtm/01_dtm_da_nuvole.R`](dtm/01_dtm_da_nuvole.R) | point clouds in `dati/drone/nuvole`, one per flight (`<plot>_t<round>`), and in `volo_dtm` the flight of each plot with more bare ground | `<plot>_dtm_<r>cm.tif` at 10, 25 and 50 cm, lowest points, table of checks (this part mmmm) |
@@ -35,6 +32,6 @@ Steps 2 and 4 run only where there is a LiDAR. Without the LiDAR the order is 1 
 
 The method is the one of Torresani at the moment (see below)(https://doi.org/10.1038/s41598-023-50308-9) (p. 4-5): lowest points every 50 cm and `rasterize_canopy` with `dsmtin` of lidR for the DTM, all the points with `dsmtin` for the DSM, random points and linear regression for the checks. One DTM for each plot, made once and used for the four rounds.
 
-The tests in `claude_check/` can run before the real data, they build a synthetic scene where the true terrain is known: they check the code, not how it goes on Lesvos.
+The tests in `claude_check/` can run before the real data, they build a synthetic scene 
 
 In local test on ODM, nifydia, image not processed, good for method but intresting for result also, slope and mediterranean vegetation issue on this kind of data, to think about
