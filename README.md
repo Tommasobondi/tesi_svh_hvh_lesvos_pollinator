@@ -31,7 +31,7 @@ HVH and SVH are two measures of the same heterogeneity, not competing hypotheses
 ### 3.3 Satellite (second level)   IFFF......
 
 - Sentinel-2 L2A (10 m), scene closest to each round.
-- Meta 1 m canopy height map updated with dNBR in engine, very intresting, but set to fail
+- Meta 1 m canopy height map updated with dNBR in engine, very intresting, but it may not work out
 
 ## 4. Processing of drone data
 
