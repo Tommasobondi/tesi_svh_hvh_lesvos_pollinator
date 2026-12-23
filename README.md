@@ -39,7 +39,7 @@ HVH and SVH are two measures of the same heterogeneity, not competing hypotheses
 
 Method of Torresani et al. 2024 https://doi.org/10.1038/s41598-023-50308-9 in r.
 
-1. **DTM**, one per plot: lowest points every 50 cm, then `rasterize_canopy` with the `dsmtin` algorithm, at 10, 25 and 50 cm (script 01). It is made once, from the flight whose orthomosaic shows the most bare soil (how to measure this is still open; for now no flight anyway, from sentinel data is possible to have an idea, and used for all four rounds, so that the differences in the CHM between rounds come from the vegetation and not from the DTM.
+1. **DTM**, one per plot: lowest points every 50 cm, then `rasterize_canopy` with the `dsmtin` algorithm, at 10, 25 and 50 cm (script 01). It is made once, from the flight whose orthomosaic shows the most bare soil (how to measure this is still open: for now there is only one orthomosaic, of one plot and one date, and from Sentinel data it is possible to get an idea), and used for all four rounds, so that the differences in the CHM between rounds come from the vegetation and not from the DTM.
 2. **Check of the DTM** against a LiDAR DTM, if one is available: random points (10 per area), linear regression drone ~ LiDAR, R2 and p-value, at 50 cm (script 02). In addition: mean difference and RMSE in meters.
 3. **DSM and CHM**: DSM with `dsmtin` from all the points, CHM = DSM of each flight - DTM of its plot, at 10, 25 and 50 cm; one resolution will be chosen as the main one (script 03). Negative CHM values are counted, not set to zero.
 4. **Check of the CHM** against a LiDAR CHM on vegetation patches visible in both models: one random point per patch, same regression (script 04).
