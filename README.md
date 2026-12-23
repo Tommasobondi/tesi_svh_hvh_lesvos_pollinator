@@ -25,7 +25,7 @@ HVH and SVH are two measures of the same heterogeneity, not competing hypotheses
 ### 3.2 Drone
 
 - RGB flights at 100 m over the whole plot (about 3 cm), calibrated for light; point clouds and DSM produced by the lab, noo DTM: have to be derived derived from the point clouds (see 4.1).
-- Flights at 25 m over the pan traps (about 0.7 cm) are present as well, eventually only for the secondary analysis.
+- Flights at 25 m over the pan traps (about 0.7 cm) are present as well, possibly only for the secondary analysis.
 -
 
 ### 3.3 Satellite (second level)   IFFF......
