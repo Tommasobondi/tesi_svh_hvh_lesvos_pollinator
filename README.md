@@ -12,7 +12,7 @@ HVH and SVH are two measures of the same heterogeneity, not competing hypotheses
 - 5 plots of 600 x 600 m ([Papadopoulou et al. 2026](https://doi.org/10.5194/ica-abs-12-109-2026)), ANTENNA 2025 project.
 - 4 sampling rounds per plot; in each round, on the same day: drone flight, transect walk across the plot, pan trap collection.
 - Unit of analysis: plot x round, n = 20 (4 repeated observations on each of 5 plots).
-- Main analysis: tall insect at plot level. Secondary, exploratory analysis: pan traps, starting from a table of counts and zeros by round, plot and trap. The two methods may catch different bees: this is a difference to describe. Effort are not clear yet.
+- Main analysis: transects at plot level. Secondary, exploratory analysis: pan traps, starting from a table of counts and zeros by round, plot and trap. The two methods may catch different bees: this is a difference to describe. Effort are not clear yet.
 
 ## 3. Data
 
